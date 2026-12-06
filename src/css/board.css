@@ -1,0 +1,343 @@
+/* Per stasiun: info stasiun, papan keberangkatan, tabel seharian; daftar lintas */
+.sti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: -2px 2px 12px;
+  font-size: 13.5px;
+}
+.sti small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mu);
+}
+.sti b {
+  font-weight: 600;
+}
+.fb {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.fbh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-bottom: 3px solid var(--lc);
+}
+.fbh b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--hl);
+}
+.fbc {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hl);
+  letter-spacing: 0.06em;
+  flex: none;
+}
+.fbg,
+.fr1 {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 96px;
+  gap: 8px;
+  align-items: center;
+}
+.fbg {
+  padding: 8px 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--mu);
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--bd);
+}
+.fbg span:last-child {
+  text-align: right;
+}
+.fbr {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bd);
+}
+.fbr:last-child {
+  border-bottom: 0;
+}
+.fbr .ti {
+  white-space: nowrap;
+}
+.tl {
+  font-style: normal;
+  display: inline-block;
+  min-width: 13px;
+  margin-right: 1px;
+  padding: 4px 1px;
+  background: var(--soft);
+  border: 1px solid var(--bd);
+  border-radius: 4px;
+  text-align: center;
+  position: relative;
+  color: var(--hl);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.tl::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--bd);
+}
+.tc {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hl);
+  margin: 0 1px;
+}
+.dn b {
+  display: block;
+  font-size: 15px;
+}
+.dn small {
+  font-size: 12px;
+  color: var(--mu);
+}
+.stt {
+  justify-self: end;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--hl);
+  white-space: nowrap;
+}
+.stt.sg {
+  background: var(--warnbg);
+  color: var(--warn);
+}
+.stt.go {
+  background: var(--ok);
+  color: #fff;
+  animation: blink 1.2s infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.6;
+  }
+}
+.fi {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--bd);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.fi .kb,
+.fi .lsw {
+  margin: 0;
+}
+.fbs {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--mu);
+}
+.fbs b {
+  color: var(--tx);
+}
+.tb {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tb > div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 54px;
+  gap: 6px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--bd);
+  font-size: 15px;
+  align-items: start;
+}
+.tb > div:first-child {
+  border-top: 0;
+  background: var(--soft);
+  color: var(--hl);
+  font-weight: 700;
+  font-size: 13px;
+}
+.tb > div > *:nth-child(3) {
+  text-align: center;
+}
+.tb b {
+  color: var(--hl);
+  font-variant-numeric: tabular-nums;
+}
+.tb small {
+  color: var(--mu);
+}
+.tb .kb {
+  margin: 3px 4px 0 0;
+}
+.tb .lsw {
+  display: table;
+  margin-top: 4px;
+}
+.tb > div.gone {
+  opacity: 0.5;
+}
+.tb > div.nxt {
+  background: var(--okbg);
+  box-shadow: inset 3px 0 0 var(--ok);
+}
+.tb > div.fst {
+  box-shadow: inset 3px 0 0 var(--pri);
+}
+.tb > div.lst {
+  background: var(--warnbg);
+  box-shadow: inset 3px 0 0 #e07b00;
+}
+
+/* Daftar lintas */
+.ln > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ln > summary > span:not(.ic) {
+  flex: 1;
+  min-width: 0;
+}
+.ln > summary b {
+  display: block;
+  font-size: 16px;
+}
+.ln > summary small {
+  color: var(--mu);
+  font-size: 13px;
+}
+.ln .chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--mu);
+  border-bottom: 2px solid var(--mu);
+  transform: rotate(45deg);
+  flex: none;
+}
+.ln[open] .chev {
+  transform: rotate(-135deg);
+}
+.ln {
+  border-top: 4px solid var(--lc);
+}
+.fl {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 13.5px;
+}
+.fl span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.fl small {
+  display: block;
+  color: var(--mu);
+  font-size: 12px;
+}
+.fl .sv {
+  font-weight: 700;
+  color: var(--hl);
+}
+.lsw2 {
+  margin-top: 6px;
+}
+.bh {
+  margin: 12px 0 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--mu);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.lst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lst li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 7px 0 7px 28px;
+  position: relative;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+.lst li button::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--lc);
+}
+.lst li:first-child button::before {
+  top: 50%;
+}
+.lst li:last-child button::before {
+  bottom: 50%;
+}
+.lst li button::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 6.5px);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--lc);
+  box-sizing: border-box;
+}
+.lst li.jn button {
+  color: var(--mu);
+  font-size: 13px;
+}
+.lst .nm {
+  flex: 1;
+}
+.lst .cd2 {
+  order: 3;
+  font-size: 12px;
+  color: var(--mu);
+  min-width: 34px;
+  text-align: right;
+}
+.lst button:hover .nm {
+  color: var(--pri);
+}

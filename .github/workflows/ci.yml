@@ -1,0 +1,46 @@
+# Pemeriksaan otomatis untuk setiap pull request dan push ke main.
+# Vercel tetap membangun dan men-deploy sendiri; workflow ini hanya memastikan kode lolos uji.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang dependensi
+        run: npm install --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - name: Format
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
+      - name: Uji unit
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: vercel.json sinkron dengan scripts/headers.js
+        run: git diff --exit-code vercel.json
+      - name: Pasang Chromium untuk uji e2e
+        run: npx playwright install --with-deps chromium
+      - name: Uji e2e
+        run: npm run test:e2e
+      - name: Audit dependensi
+        run: npm audit --audit-level=high
+        continue-on-error: true

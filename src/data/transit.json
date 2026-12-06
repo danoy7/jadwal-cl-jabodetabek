@@ -1,0 +1,21 @@
+{
+  "_info": "Layanan lain yang terhubung dengan stasiun. Perpindahan antar-lintas KRL dihitung otomatis dari jadwal. Format: [warna, nama, rute].",
+  "lines": {
+    "A": ["#262262", "KA Bandara Lin Soekarno-Hatta", "Soekarno-Hatta – Manggarai/Bogor"],
+    "M": ["#D2232A", "MRT Jakarta Lin Utara-Selatan", "Lebak Bulus – Bundaran HI"],
+    "S": ["#F26522", "LRT Jakarta Lin Selatan", "Kelapa Gading – Manggarai"],
+    "BK": ["#1E5631", "LRT Jabodebek Lin Bekasi", "Dukuh Atas – Jatimulya"],
+    "CB": ["#1C2E6E", "LRT Jabodebek Lin Cibubur", "Dukuh Atas – Harjamukti"]
+  },
+  "stations": {
+    "MRI": ["A", "S"],
+    "SUD": ["M", "BK", "CB"],
+    "SUDB": ["A"],
+    "DU": ["A"],
+    "BPR": ["A"],
+    "CW": ["BK", "CB"],
+    "RW": ["A"],
+    "DPB": ["A"],
+    "BOO": ["A"]
+  }
+}

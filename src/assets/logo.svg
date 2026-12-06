@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kereta rel listrik">
+  <circle cx="32" cy="32" r="32" fill="#fff"/>
+  <path d="M12 9.5h40" stroke="#0a2340" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M26 19.5 32 12l6 7.5M27.5 11.5h9" fill="none" stroke="#0a2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16.5" y="18.5" width="31" height="33" rx="7" fill="#e21f26"/>
+  <rect x="20.5" y="22.5" width="23" height="13" rx="3" fill="#0a2340"/>
+  <path d="M23 25.5l6 0" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="16.5" y="39" width="31" height="3.4" fill="#ffb800"/>
+  <circle cx="23" cy="46.5" r="2.4" fill="#fff"/>
+  <circle cx="41" cy="46.5" r="2.4" fill="#fff"/>
+  <rect x="28" y="45" width="8" height="3" rx="1.2" fill="#fff" fill-opacity=".85"/>
+  <path d="M20 51.5h24l2 3.5H18z" fill="#0a2340"/>
+  <path d="M13 57.5h38" stroke="#0a2340" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
