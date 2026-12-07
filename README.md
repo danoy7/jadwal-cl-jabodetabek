@@ -78,15 +78,21 @@ Pemberitahuan. Hanya yang berlaku pada tanggal hari ini (WIB) yang tampil; Gangg
 
 Cara memperbarui:
 
-1. Buka aplikasi, ketuk ikon lonceng, lalu **Menu pengelola**.
+1. Buka `/pengelola` (mis. `https://jadwal-cl-jabodetabek.vercel.app/pengelola`) dan masuk dengan
+   nama pengguna dan sandi pengelola. Halaman ini tidak ditautkan dari aplikasi penumpang.
 2. Tambah, ubah, atau hapus pemberitahuan (judul, isi, tingkat Info/Penting/Gangguan, lin terkait,
    tanggal berlaku). Perubahan tersimpan sebagai draf di perangkat itu saja.
 3. Ketuk **Unduh pemberitahuan.json** (atau **Salin JSON**).
 4. Ganti `src/data/pemberitahuan.json` di proyek lalu deploy (`npm run build`). Bisa juga langsung
    mengganti `data/pemberitahuan.json` di hosting tanpa build ulang.
 
-Tidak ada server: menu pengelola tidak bisa mengubah apa yang dilihat orang lain sampai berkasnya
-di-deploy. Isi divalidasi ketat (`src/js/core/notice.js`) dan selalu ditampilkan sebagai teks.
+Login pengelola dijaga `middleware.js` (Vercel Routing Middleware, HTTP Basic Auth). Atur di Vercel:
+Settings → Environment Variables → `ADMIN_USER` dan `ADMIN_PASSWORD` (minimal 12 karakter) untuk
+Production dan Preview, lalu deploy ulang. Tanpa keduanya, `/pengelola` tertutup (503). Menu
+pengelola tetap tidak bisa mengubah apa yang dilihat orang lain sampai berkasnya di-deploy.
+
+Mencoba lokal: `ADMIN_USER=admin ADMIN_PASSWORD=sandi-panjang-sekali npm run serve`, lalu buka
+http://127.0.0.1:8080/pengelola. Isi divalidasi ketat (`src/js/core/notice.js`) dan selalu ditampilkan sebagai teks.
 
 ## Daftar Lin dan headway
 

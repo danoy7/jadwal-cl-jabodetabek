@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Menu Pengelola · Jadwal Commuter Line Jabodetabek</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="Content-Security-Policy" content="{{CSP}}" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="/{{CSS_URL}}" />
+  </head>
+  <body>
+    <header class="hd">
+      <div class="hw">
+        <img class="lg" alt="" src="/{{LOGO_URL}}" />
+        <div class="hi">
+          <b role="heading" aria-level="1">Menu Pengelola</b
+          ><i>Pemberitahuan · Jadwal Commuter Line Jabodetabek</i>
+        </div>
+      </div>
+    </header>
+    <main class="adm">
+      <section aria-label="Menu pengelola">
+        <p class="n">
+          Halaman ini hanya bisa dibuka dengan nama pengguna dan sandi pengelola. Tulis atau ubah
+          pemberitahuan di bawah; perubahan tersimpan sebagai <b>draf di perangkat ini</b>. Agar
+          terlihat oleh semua penumpang, unduh atau salin hasilnya, ganti berkas
+          <code>src/data/pemberitahuan.json</code> di proyek, lalu deploy lewat pull request.
+        </p>
+        <h2 class="vt">Yang sedang terbit</h2>
+        <div id="npub"></div>
+        <h2 class="vt">Draf</h2>
+        <div id="nkl"></div>
+        <form class="f one nf" id="nkf" autocomplete="off">
+          <input type="hidden" id="nfi" />
+          <label
+            >Judul<input
+              id="nft"
+              maxlength="90"
+              required
+              placeholder="Contoh: Gangguan sinyal di Manggarai"
+          /></label>
+          <label
+            >Isi<textarea
+              id="nfb"
+              maxlength="600"
+              rows="4"
+              placeholder="Jelaskan singkat apa yang terjadi dan apa yang perlu dilakukan penumpang"
+            ></textarea>
+          </label>
+          <div class="lbl">
+            Tingkat
+            <div class="seg sm" id="nfl" role="group" aria-label="Tingkat pemberitahuan">
+              <button type="button" data-v="info" class="on">Info</button
+              ><button type="button" data-v="penting">Penting</button
+              ><button type="button" data-v="gangguan">Gangguan</button>
+            </div>
+          </div>
+          <div class="lbl">
+            Lin terkait (boleh kosong)
+            <div class="seg wrap" id="nfn" role="group" aria-label="Lin terkait"></div>
+          </div>
+          <div class="f2">
+            <label>Berlaku mulai<input id="nff" type="date" /></label
+            ><label>Sampai<input id="nfu" type="date" /></label>
+          </div>
+          <div class="nfa">
+            <button type="submit" class="go" id="nfs">Simpan ke draf</button
+            ><button type="button" class="ghost" id="nfc">Batal</button>
+          </div>
+        </form>
+        <div class="nkx">
+          <button type="button" id="nkc">Salin JSON</button
+          ><button type="button" id="nkd">Unduh pemberitahuan.json</button
+          ><button type="button" id="nkr">Buang draf</button>
+        </div>
+        <p class="n" id="nkm" role="status"></p>
+      </section>
+      <p class="n"><a class="lnk" href="/">‹ Kembali ke aplikasi</a></p>
+    </main>
+    <script defer src="/pengelola/{{ADMIN_JS}}"></script>
+  </body>
+</html>

@@ -11,7 +11,11 @@ try {
 } catch {
   pw = require('/opt/node22/lib/node_modules/playwright');
 }
-const server = await startServer();
+// Server tanpa kredensial pengelola (seperti Vercel sebelum diatur) dan server dengan kredensial.
+const server = await startServer({ env: {} });
+const adminServer = await startServer({
+  env: { ADMIN_USER: 'admin', ADMIN_PASSWORD: 'sandi-uji-panjang-1' },
+});
 const at = (t, d = '2026-12-07') => new Date(`${d}T${t}+07:00`); // Senin
 
 const browser = await pw.chromium.launch();
@@ -145,26 +149,50 @@ await check('daftar lin: headway, grafik per jam, dan stasiun membuka papan', as
   assert.equal(await page.getAttribute('#ps', 'data-c'), 'DP');
 });
 
-await check('pemberitahuan tampil dan menu pengelola menghasilkan JSON valid', async () => {
+await check('pemberitahuan tampil untuk penumpang, tanpa menu pengelola', async () => {
   await page.click('#mn [data-m="vc"]');
   assert.equal(await page.locator('#nban .nbn').count(), 1);
   await page.click('#nbt');
   assert.ok((await page.locator('#nls .nt').count()) >= 1);
   assert.equal(await page.isHidden('#nbd'), true);
-  await page.click('#nkb');
-  await page.fill('#nft', '<img src=x onerror=alert(1)> Gangguan');
-  await page.click('#nfl [data-v="gangguan"]');
-  await page.click('#nfn [data-v="K"]');
-  await page.click('#nfs');
-  assert.equal(await page.locator('#nkl .nt.lv-gangguan').count(), 1);
-  assert.equal(await page.locator('#nkl img').count(), 0);
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#nkd')]);
+  assert.equal(await page.locator('#nkf, #nkb').count(), 0);
+});
+
+await check('halaman /pengelola dijaga sandi dan menghasilkan JSON valid', async () => {
+  const anon = await browser.newContext();
+  const r0 = await anon.request.get(adminServer.url + 'pengelola');
+  assert.equal(r0.status(), 401);
+  assert.match(r0.headers()['www-authenticate'] || '', /^Basic/);
+  const bad = await anon.request.get(adminServer.url + 'pengelola/', {
+    headers: { Authorization: 'Basic ' + Buffer.from('admin:salah-sandi-123').toString('base64') },
+  });
+  assert.equal(bad.status(), 401);
+  await anon.close();
+  const closed = await browser.newContext();
+  assert.equal((await closed.request.get(server.url + 'pengelola')).status(), 503);
+  await closed.close();
+
+  const adm = await browser.newContext({
+    httpCredentials: { username: 'admin', password: 'sandi-uji-panjang-1' },
+    acceptDownloads: true,
+  });
+  const p = await adm.newPage();
+  await p.goto(adminServer.url + 'pengelola');
+  await p.waitForSelector('#npub .nt');
+  await p.fill('#nft', '<img src=x onerror=alert(1)> Gangguan');
+  await p.click('#nfl [data-v="gangguan"]');
+  await p.click('#nfn [data-v="K"]');
+  await p.click('#nfs');
+  assert.equal(await p.locator('#nkl .nt.lv-gangguan').count(), 1);
+  assert.equal(await p.locator('#nkl img').count(), 0);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#nkd')]);
   const { readFileSync } = await import('node:fs');
   const j = JSON.parse(readFileSync(await dl.path(), 'utf8'));
   assert.equal(j.items[0].level, 'gangguan');
   assert.deepEqual(j.items[0].lines, ['K']);
-  await page.click('#nkr');
-  assert.equal(await page.locator('#nkl .nt.lv-gangguan').count(), 0);
+  await p.click('#nkr');
+  assert.equal(await p.locator('#nkl .nt.lv-gangguan').count(), 0);
+  await adm.close();
 });
 
 await check('rentang jam paling lama 1 jam', async () => {
@@ -224,4 +252,5 @@ await check('tidak ada error konsol atau pelanggaran CSP', async () => {
 
 await browser.close();
 await server.close?.();
+await adminServer.close?.();
 process.exit(0);
