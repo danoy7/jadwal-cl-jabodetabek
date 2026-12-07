@@ -86,6 +86,10 @@ test('tidak ada server, basis data, atau kueri SQL di aplikasi (SQL injection ti
   for (const u of urls) assert.ok(!/^https?:/i.test(u), u);
   const vj = JSON.parse(dist('vercel.json'));
   assert.ok(!vj.rewrites && !vj.functions, 'tidak ada fungsi server');
+  // Satu-satunya kode server: middleware.js, hanya untuk /pengelola dan tanpa basis data.
+  const mw = readFileSync(new URL('../middleware.js', import.meta.url), 'utf8');
+  assert.ok(!/\b(SELECT|INSERT|UPDATE|DELETE)\s+(\*|INTO|FROM)\b/i.test(mw));
+  assert.ok(!/fetch\(/.test(mw));
 });
 
 test('vercel.json di akar repo sinkron dengan scripts/headers.js dan tanpa fungsi server', async () => {

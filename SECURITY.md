@@ -18,7 +18,8 @@ basis data, akun pengguna, sandi, atau data pribadi yang dikirim ke mana pun.
 | Ancaman | Status | Perlindungan |
 | --- | --- | --- |
 | SQL / NoSQL injection | Tidak berlaku | Tidak ada basis data atau kueri. Data = berkas JSON statis yang hanya dibaca. Diuji di `tests/security.test.js`. |
-| Command injection, RCE di server | Tidak berlaku | Tidak ada kode yang berjalan di server (tanpa fungsi serverless, tanpa rewrite). |
+| Command injection, RCE di server | Diminimalkan | Satu-satunya kode server adalah `middleware.js` untuk `/pengelola`: hanya memeriksa sandi, tanpa basis data, berkas, atau perintah sistem. |
+| Akses menu pengelola tanpa izin | Dimitigasi | `/pengelola` dijaga HTTP Basic Auth lewat Vercel Routing Middleware; kredensial di Environment Variables (`ADMIN_USER`, `ADMIN_PASSWORD` ≥ 12 karakter), dibandingkan waktu-konstan, jeda 0,6 dtk tiap gagal, `no-store` + `noindex`. Tanpa kredensial halaman tertutup (503). Selalu lewat HTTPS (HSTS). |
 | XSS (skrip disisipkan) | Dimitigasi | CSP `script-src 'self'`, `script-src-attr 'none'`, tanpa `eval`; semua teks data lewat `esc()`; pemberitahuan divalidasi per kolom dan ditampilkan sebagai teks; masukan `#r=` dan `localStorage` dicek terhadap kode stasiun sah (termasuk menolak `__proto__`). Diuji di e2e. |
 | Clickjacking | Dimitigasi | `frame-ancestors 'none'`, `X-Frame-Options: DENY`. |
 | Data jadwal diubah/rusak di jalan | Dimitigasi | HTTPS + HSTS; SHA-256 di `version.json` dicek sebelum data dipakai; validasi fail-closed (`validate.js`). |
@@ -40,5 +41,7 @@ https://developer.mozilla.org/en-US/observatory.
 ## Hal yang tetap perlu dijaga pemilik
 
 - Aktifkan 2FA di akun GitHub dan Vercel (siapa pun yang bisa deploy bisa mengubah isi situs).
+- Pakai sandi pengelola acak dan panjang; ganti bila pernah dibagikan. Basic Auth tidak punya
+  batas percobaan bawaan, jadi panjang sandi adalah perlindungan utamanya.
 - Jangan menambah skrip pihak ketiga tanpa memperbarui CSP dan meninjau risikonya.
 - Jalankan `npm test` dan `npm run test:e2e` sebelum deploy.
