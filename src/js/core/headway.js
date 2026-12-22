@@ -4,9 +4,9 @@
 
 // Waktu yang dipakai untuk ringkasan (menit hari operasi).
 export const PERIODS = [
-  { k: 'pagi', label: 'Sibuk pagi', from: 360, to: 540, txt: '06.00–09.00' },
+  { k: 'pagi', label: 'Sibuk Pagi', from: 360, to: 540, txt: '06.00–09.00' },
   { k: 'siang', label: 'Siang', from: 600, to: 900, txt: '10.00–15.00' },
-  { k: 'sore', label: 'Sibuk sore', from: 960, to: 1140, txt: '16.00–19.00' },
+  { k: 'sore', label: 'Sibuk Sore', from: 960, to: 1140, txt: '16.00–19.00' },
   { k: 'malam', label: 'Malam', from: 1200, to: 1440, txt: '20.00–24.00' },
 ];
 

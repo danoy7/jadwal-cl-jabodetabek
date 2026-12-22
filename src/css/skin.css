@@ -1,109 +1,11 @@
-/* Gaya kartu "tiket & papan peron": sudut tegas, rel warna lin di kiri, garis sobek tiket,
-   lencana kotak huruf kapital. Dimuat terakhir sehingga menimpa gaya dasar kartu. */
-:root {
-  --rad: 5px;
-  --sign: #0a2340;
-  --signtx: #f3f8fc;
-  --rail: var(--pri);
-}
-/* Tema gelap mengikuti setelan perangkat */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sign: #04101e;
-  }
-}
+/* Gaya kartu dan komponen: permukaan datar bergaris tipis, tanpa bayangan. Radius dan warna
+   diambil dari variabel di base.css. */
 
-/* Menu utama: tab bergaris bawah, bukan tombol pil */
-#mn {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--bd);
-  border-radius: 0;
-  padding: 0;
-  gap: 0;
-}
-#mn button {
-  border-radius: 0;
-  padding: 11px 4px 10px;
-  color: var(--mu);
-  font-weight: 600;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-}
-#mn .on {
-  background: transparent;
-  color: var(--tx);
-  box-shadow: none;
-  border-bottom-color: var(--pri);
-}
-
-/* Tombol pilihan lain: kotak dengan sudut kecil */
-.seg {
-  border-radius: var(--rad);
-  padding: 2px;
-}
-.seg button {
-  border-radius: 3px;
-}
-.seg .on {
-  box-shadow: none;
-}
-
-/* Kartu formulir & kartu umum */
-.f,
-.fb,
-.tour {
-  border-radius: var(--rad);
-}
-.f {
-  border-color: transparent;
-  box-shadow: 0 1px 0 var(--bd);
-}
-.sel,
-.tm input,
-.arw input,
-.sw {
-  border-radius: 4px;
-}
-.go,
-#go,
-.nw {
-  border-radius: 4px;
-  letter-spacing: 0.01em;
-}
-.tour {
-  border-left: 4px solid var(--ac);
-}
-
-/* Kartu jadwal: tiket dengan rel warna lin */
-.r {
-  border: 0;
-  border-left: 5px solid var(--lc, var(--rail));
-  border-radius: var(--rad);
-  box-shadow: 0 1px 0 var(--bd);
-  padding: 11px 14px 10px;
-}
-.r.first {
-  box-shadow:
-    0 1px 0 var(--bd),
-    inset 0 0 0 1.5px var(--pri);
-}
-.r.last {
-  box-shadow:
-    0 1px 0 var(--bd),
-    inset 0 0 0 1.5px var(--warn);
-}
-.r[open] {
-  box-shadow:
-    0 1px 0 var(--bd),
-    0 6px 18px rgba(10, 35, 64, 0.08);
-}
+/* Kartu jadwal */
 .tt small,
 .tw small {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
 }
 .tt b {
   font-size: 28px;
@@ -115,68 +17,48 @@
   min-width: 70px;
 }
 .tw small {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 12px;
+  font-weight: 600;
 }
-/* Panah durasi jadi garis putus-putus dengan titik ujung */
+/* Garis perjalanan berwarna lin; berganti warna bila pindah KA (--rgh dari ui/cari.js) */
 .tw span {
   display: block;
-  height: 10px;
-  margin: 2px 4px 0;
+  position: relative;
+  height: 4px;
+  margin: 7px 6px 9px;
+  border-radius: var(--rc);
   font-size: 0;
-  background:
-    radial-gradient(circle, var(--mu) 3px, transparent 3.5px) left center / 8px 8px no-repeat,
-    radial-gradient(circle, var(--mu) 3px, transparent 3.5px) right center / 8px 8px no-repeat,
-    linear-gradient(90deg, var(--mu) 50%, transparent 0) center / 6px 1.5px repeat-x;
-  opacity: 0.7;
+  background: var(--rgh, var(--lc, var(--pri)));
+}
+.tw span::before,
+.tw span::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--lc, var(--pri));
+  border-radius: 50%;
+  background: var(--card);
+}
+.tw span::before {
+  left: -4px;
+}
+.tw span::after {
+  right: -4px;
+  border-color: var(--lce, var(--lc, var(--pri)));
 }
 @container (max-width: 440px) {
   .rr {
     margin: 2px -14px 0;
     padding: 8px 14px 0;
-    border-top: 1.5px dashed var(--bd);
+    border-top: 1px solid var(--bd);
   }
-}
-.kb {
-  border-radius: 3px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 10px;
-  padding: 3px 7px 2px;
-}
-.lsw,
-.tg span {
-  border-radius: 3px;
 }
 .ci {
   margin: 8px -14px 0;
   padding: 8px 14px 0;
-  border-top: 1.5px dashed var(--bd);
+  border-top: 1px solid var(--bd);
 }
-.vis {
-  background: transparent;
-}
-
-/* Papan keberangkatan: kepala papan gelap seperti papan peron */
-.fb {
-  border: 0;
-  box-shadow: 0 1px 0 var(--bd);
-}
-.fbh {
-  background: var(--sign);
-  border-bottom: 0;
-  box-shadow: inset 5px 0 0 var(--lc);
-  padding-left: 16px;
-}
-.fbh b,
-.fbc {
-  color: var(--signtx);
-}
-.fbh .ic {
-  background: #fff;
-}
-
 /* Spanduk & pemberitahuan */
 .bell {
   position: relative;
@@ -205,7 +87,7 @@
   border-radius: 9px;
   background: var(--yel);
   color: #3a2600;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 17px;
 }
@@ -225,24 +107,21 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--nc);
   flex: none;
 }
 .nlv i {
-  text-transform: none;
   display: inline-grid;
   place-items: center;
   width: 16px;
   height: 16px;
-  border-radius: 3px;
+  border-radius: 5px;
   background: var(--nc);
   color: #fff;
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 .nbn {
@@ -259,14 +138,7 @@
   border-radius: var(--rad);
   background: var(--nbg);
   color: var(--nfg);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
   cursor: pointer;
-  /* garis miring tipis seperti papan pengumuman di stasiun */
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.12) 0 8px,
-    transparent 8px 16px
-  );
 }
 .nbn.lv-penting {
   --nbg: #ff8a00;
@@ -327,18 +199,18 @@
 }
 .nbx small {
   display: block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 700;
   opacity: 0.85;
 }
 .nbx em {
   font-style: normal;
   background: var(--nfg);
   color: var(--nbg);
-  border-radius: 3px;
-  padding: 0 4px;
+  border-radius: 5px;
+  padding: 0 5px;
+  margin-left: 4px;
+  font-size: 11.5px;
 }
 .nbx b {
   display: -webkit-box;
@@ -353,7 +225,7 @@
 .nbg {
   flex: none;
   padding: 7px 10px;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--nfg);
   color: var(--nbg);
   font-size: 13px;
@@ -361,17 +233,12 @@
   white-space: nowrap;
 }
 .vt {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--mu);
   margin: 4px 2px 10px;
 }
 .nt {
   background: var(--card);
-  border-left: 5px solid var(--nc);
+  border: 1px solid var(--bd);
   border-radius: var(--rad);
-  box-shadow: 0 1px 0 var(--bd);
   padding: 10px 14px 12px;
   margin-bottom: 10px;
 }
@@ -403,7 +270,7 @@
   gap: 8px;
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1.5px dashed var(--bd);
+  border-top: 1px solid var(--bd);
 }
 .ntt button,
 .nkx button,
@@ -411,7 +278,7 @@
   border: 1px solid var(--bd);
   background: var(--card);
   color: var(--hl);
-  border-radius: 4px;
+  border-radius: var(--rc);
   padding: 7px 12px;
   font-size: 13.5px;
   font-weight: 600;
@@ -437,7 +304,7 @@
 .nf textarea {
   width: 100%;
   border: 1px solid var(--bd);
-  border-radius: 4px;
+  border-radius: var(--rc);
   background: var(--bg);
   color: var(--tx);
   padding: 9px 10px;
@@ -483,7 +350,7 @@
 .lnc {
   background: var(--card);
   border-radius: var(--rad);
-  box-shadow: 0 1px 0 var(--bd);
+  border: 1px solid var(--bd);
   padding: 12px 14px;
   margin-bottom: 12px;
 }
@@ -535,15 +402,12 @@
   font-size: 12px;
   color: var(--mu);
 }
-.lnc {
-  border-left: 5px solid var(--lc);
-}
 .lnc header {
   display: flex;
   align-items: center;
   gap: 10px;
   padding-bottom: 10px;
-  border-bottom: 1.5px dashed var(--bd);
+  border-bottom: 1px solid var(--bd);
 }
 .hd2 {
   padding: 10px 0 2px;
@@ -615,7 +479,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--bd);
-  border-radius: 4px;
+  border-radius: var(--rc);
 }
 .hw4 > div {
   padding: 6px 8px;
@@ -625,7 +489,7 @@
 }
 .hw4 small {
   display: block;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--mu);
   white-space: nowrap;
   overflow: hidden;
@@ -637,13 +501,13 @@
 }
 .hw4 b i {
   font-style: normal;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--mu);
 }
 .lsd {
   margin-top: 10px;
-  border-top: 1.5px dashed var(--bd);
+  border-top: 1px solid var(--bd);
 }
 .lsd > summary {
   display: flex;
@@ -672,16 +536,6 @@
 #lns + .lnk,
 #vl > .n {
   margin-top: 0;
-}
-
-/* Lencana lin dan tombol kecil ikut bersudut tegas */
-.vi,
-.tour button,
-.chip {
-  border-radius: 3px;
-}
-.stt {
-  border-radius: 3px;
 }
 
 /* Saring lin di pemilih stasiun: kisi rapi 2 kolom, rata kiri */
@@ -713,15 +567,15 @@
 }
 .ovn small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--mu);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.3;
 }
 .ovn {
   align-items: flex-start;
+  white-space: normal;
 }
 .ovn .ic {
   margin-top: 2px;
@@ -743,7 +597,7 @@
   flex: 1;
   min-width: 0;
   border: 1px solid var(--bd);
-  border-radius: 4px;
+  border-radius: var(--rc);
   background: var(--bg);
   color: var(--tx);
   padding: 7px 8px;
@@ -760,8 +614,10 @@
   font-weight: 600;
 }
 .hw4 small.mx {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 1px;
+  white-space: normal;
+  line-height: 1.25;
 }
 .rel {
   margin-top: 10px;
@@ -792,7 +648,7 @@
 .rel li small {
   grid-column: 1 / -1;
   color: var(--mu);
-  font-size: 11.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .rel li.nv {
@@ -825,4 +681,913 @@
   color: var(--hl);
   font-weight: 600;
   font-size: 12.5px;
+}
+
+/* Halaman pengelola */
+.adm .nt.off {
+  opacity: 0.55;
+}
+.adm .vt {
+  margin-top: 18px;
+}
+#nfn {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+#nfn button {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+/* Perjalanan yang kalah (berangkat lebih awal tapi tidak tiba lebih cepat): tetap tampil, diredupkan */
+.r.hid {
+  --lc: var(--bd) !important;
+  background: color-mix(in srgb, var(--card) 70%, var(--bg));
+}
+.r.hid .rc,
+.r.hid .ci {
+  opacity: 0.72;
+}
+.hidn {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: -2px 0 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--tx);
+}
+.hidn .si {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--hl);
+}
+
+/* Nama stasiun di pemilih asal/tujuan: boleh dua baris, tidak terpotong "Jakarta …" */
+.sel b {
+  white-space: normal;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Hierarki tombol: hanya "Lihat jadwal" yang biru penuh; "Sekarang" tombol sekunder */
+.nw {
+  background: var(--card);
+  color: var(--hl);
+  border: 1.5px solid var(--hl);
+  box-shadow: none;
+}
+.nw:hover {
+  background: var(--soft);
+}
+.sel {
+  align-content: start;
+}
+
+/* ===== Menu utama di bawah layar: mudah dijangkau jempol ===== */
+main {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+#mn {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  margin: 0;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  border-top: 1px solid var(--bd);
+  border-radius: 0;
+  background: var(--card);
+  padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-right));
+}
+#mn button {
+  flex: 1;
+  max-width: 150px;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 2px 5px;
+  border-radius: 10px;
+  color: var(--mu);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  background: transparent;
+}
+#mn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#mn .on {
+  color: var(--hl);
+  background: var(--soft);
+  font-weight: 700;
+}
+#mn .on svg {
+  stroke-width: 2.3;
+}
+
+/* ===== Formulir waktu yang ringkas ===== */
+.tmh {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tmh .lbl {
+  font-weight: 700;
+  color: var(--tx);
+}
+.tm .nw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-width: 1px;
+  border-radius: 999px;
+}
+.nw svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.ard > summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--hl);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 2px 0;
+}
+.ard > summary::-webkit-details-marker {
+  display: none;
+}
+.ard > summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+}
+.ard[open] > summary::before {
+  content: '−';
+}
+.ard > summary small {
+  color: var(--mu);
+  font-weight: 500;
+  font-size: 12px;
+}
+.ard[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* ===== Spanduk pengumuman: ringkas untuk info, mencolok untuk penting & gangguan ===== */
+.nbn.lv-info {
+  --nbg: var(--card);
+  --nfg: var(--tx);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--bd);
+}
+.nbn.lv-info .nmg {
+  width: 30px;
+  height: 30px;
+  background: var(--soft);
+  color: var(--hl);
+}
+.nbn.lv-info .nmg svg {
+  width: 17px;
+  height: 17px;
+}
+.nbn.lv-info .nbx small {
+  color: var(--mu);
+  opacity: 1;
+}
+.nbn.lv-info .nbx em {
+  background: var(--pri);
+  color: #fff;
+}
+.nbn.lv-info .nbx b {
+  font-size: 14.5px;
+  font-weight: 700;
+  -webkit-line-clamp: 2;
+}
+.nbn.lv-info .nbg {
+  background: transparent;
+  color: var(--hl);
+  padding: 4px 0 4px 4px;
+}
+
+/* Pilihan dengan lebar sama */
+#day,
+#g,
+#pm,
+#nfl {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+#day button,
+#g button,
+#pm button,
+#nfl button {
+  white-space: normal;
+  line-height: 1.2;
+  min-height: 40px;
+  text-align: center;
+}
+
+.nxs {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--mu);
+}
+
+/* Lencana */
+.kb {
+  font-weight: 600;
+  padding: 3px 9px;
+}
+.lsw,
+.tg span,
+.vi {
+  border-radius: var(--rs);
+}
+.vi {
+  background: var(--soft);
+}
+
+/* ===== Kejelasan kartu rute ===== */
+/* Keterangan "tidak berhenti": info biasa, bukan peringatan */
+.lsw {
+  background: var(--soft);
+  color: var(--mu);
+  font-weight: 600;
+}
+/* Tempat pindah di bawah nama stasiun: ikon + nama */
+.sb.tx {
+  align-items: center;
+  gap: 4px 6px;
+}
+.xl {
+  font-size: 12px;
+  color: var(--mu);
+}
+.xc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px 1px 2px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--tx);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Stasiun singgah dilipat */
+ol.d.fold > li.in:not(.e):not(.more),
+ol.d.fold > li.post {
+  display: none;
+}
+ol.d > li.more {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.d li.more::after {
+  display: none;
+}
+li.more button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  margin: 2px 0;
+  padding: 6px 12px 6px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--hl);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+li.more .si {
+  width: 16px;
+  height: 16px;
+}
+/* Satu gaya untuk semua instruksi (peron, pindah, tiba); ikonnya yang membedakan */
+.pk2,
+.tz,
+.tz.end {
+  background: var(--soft);
+  color: var(--tx);
+  border-radius: var(--rc);
+}
+.pk2 .si {
+  color: var(--hl);
+}
+/* Judul ruas: teks biasa, bukan kotak */
+.dh {
+  background: transparent;
+  padding: 4px 2px 0;
+  margin-top: 12px;
+  border-radius: 0;
+}
+/* Peringatan jenis hari yang dipilih manual */
+.dayn.warn {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--rc);
+  background: var(--warnbg);
+  color: var(--tx);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.dayn.warn b {
+  color: var(--warn);
+}
+#dayr {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hl);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+/* Pilihan yang tidak tersedia */
+.seg button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Seharian: lencana di baris sendiri di bawah nama tujuan, tidak menempel */
+.tbt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+.tb .tbt .kb,
+.tb .tbt .lsw {
+  margin: 0;
+}
+.tb .tbt .lsw {
+  display: inline-block;
+}
+.tb > div > *:nth-child(3) {
+  text-align: right;
+}
+/* Catatan kaki: tiga paragraf pendek berlabel */
+[data-foot] p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+[data-foot] p:last-child {
+  margin-bottom: 0;
+}
+[data-foot] p > b:first-child {
+  color: var(--tx);
+  margin-right: 4px;
+}
+
+/* ===== Per Stasiun ===== */
+.sti {
+  gap: 10px 18px;
+}
+.sti .sb.tx {
+  margin-top: 3px;
+}
+.sti .kd {
+  margin-left: auto;
+  text-align: right;
+  opacity: 0.85;
+}
+.sti .kd b {
+  font-size: 12.5px;
+}
+/* Satu jam untuk semua papan */
+.pclk {
+  margin: 0 2px 10px;
+  font-size: 13px;
+  color: var(--mu);
+}
+.pclk b {
+  color: var(--tx);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+/* Judul papan dan kolom: huruf biasa */
+.fbh b {
+  font-size: 14px;
+}
+.fbg {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12.5px;
+}
+/* Baris papan: nomor KA dan jam tiba satu baris; keterangan menempel di bawahnya */
+.dn b {
+  display: inline;
+}
+.dn small {
+  display: block;
+  margin-top: 1px;
+}
+.thx {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hl);
+}
+.dn .tbt {
+  margin-top: 5px;
+}
+.kb.ol {
+  white-space: normal;
+  text-align: left;
+}
+/* Pilihan arah di Jadwal seharian: dikelompokkan per lin */
+#pg {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.pgl {
+  display: grid;
+  gap: 4px;
+}
+.pgn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pgl .seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.pgl .seg button {
+  white-space: normal;
+  line-height: 1.2;
+  min-height: 40px;
+}
+/* Lompat ke jam */
+.hj {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -16px 10px;
+  padding: 2px 16px;
+  scrollbar-width: none;
+}
+.hj::-webkit-scrollbar {
+  display: none;
+}
+.hj button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--tx);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pxb {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 10px;
+  border: 1px solid var(--bd);
+  border-radius: var(--rc);
+  background: transparent;
+  color: var(--hl);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* Tujuan biasa tampil normal; tujuan yang berbeda dari biasanya ditekankan */
+.tb .dn b {
+  color: var(--tx);
+  font-weight: 500;
+}
+.tb > div.odd .dn b {
+  color: var(--hl);
+  font-weight: 800;
+}
+.tb > div > *:nth-child(3) {
+  white-space: nowrap;
+}
+.tb > div {
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  scroll-margin-top: 12px;
+}
+
+/* Judul kecil: huruf kapital di awal kata (PUEBI), bukan huruf kapital semua */
+.vt {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--tx);
+}
+#pkl .gh {
+  font-weight: 700;
+}
+
+/* ===== Peta ===== */
+.mpt {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mps2 {
+  flex: 1;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--bd);
+  border-radius: var(--rc);
+  background: var(--card);
+  color: var(--mu);
+  font-size: 14.5px;
+}
+.mps2 svg,
+.mpq svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.mpj {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: var(--rc);
+  background: var(--card);
+  border: 1px solid var(--bd);
+  font-size: 13px;
+  color: var(--mu);
+}
+.mpj input {
+  border: 0;
+  background: transparent;
+  color: var(--tx);
+  font: inherit;
+  font-size: 14.5px;
+  width: 92px;
+}
+.mpj button {
+  border: 0;
+  background: var(--soft);
+  color: var(--hl);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* Saring lin: chip kecil; turun ke baris berikutnya bila perlu (tidak terpotong) */
+#mpf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+#mpf button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--bd);
+  background: transparent;
+  color: var(--mu);
+  font-size: 13.5px;
+  font-weight: 600;
+  min-height: 40px;
+  box-shadow: none;
+}
+#mpf button .ic {
+  opacity: 0.45;
+}
+#mpf button.on {
+  color: var(--tx);
+  border-color: var(--mu);
+  background: var(--card);
+}
+#mpf button.on .ic {
+  opacity: 1;
+}
+/* Bilah atas peta: jumlah KA + keterangan perkiraan */
+.mpc {
+  display: grid;
+  line-height: 1.25;
+}
+.mpc b {
+  color: var(--tx);
+  font-weight: 700;
+}
+.mpc small {
+  font-size: 12px;
+  color: var(--mu);
+}
+/* Kode di dalam titik stasiun disembunyikan saat peta kecil */
+#mps.lo .pin text {
+  display: none;
+}
+#mps.lo .pin circle {
+  r: 9px;
+  stroke-width: 5px;
+}
+/* Penanda KA: kapsul bertepi putih dengan bayangan, beda bentuk dari titik stasiun */
+.mtr rect {
+  stroke: #fff;
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+.mtr .dt {
+  fill: #fff;
+  stroke: none;
+  filter: none;
+}
+.mtr .ar {
+  fill: #fff;
+}
+.mtr .sel > rect:first-child {
+  stroke: var(--ink, #fff);
+  stroke-width: 4;
+}
+#mps .fh {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 6;
+  animation: fh 1s ease-out 4;
+}
+@keyframes fh {
+  from {
+    r: 18px;
+    opacity: 1;
+  }
+  to {
+    r: 44px;
+    opacity: 0.2;
+  }
+}
+/* Keterangan di dalam bingkai peta */
+.mkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--bd);
+  font-size: 12.5px;
+  color: var(--mu);
+}
+.mkey > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mkey svg {
+  width: 20px;
+  height: 16px;
+}
+.mkey .k-st {
+  fill: #fff;
+  stroke: var(--mu);
+  stroke-width: 5;
+}
+.mkey .k-st.fd {
+  opacity: 0.35;
+}
+.mkey .k-tr {
+  fill: var(--pri);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.mpj {
+  flex-direction: row;
+  min-height: 44px;
+  margin: 0;
+}
+.mpj > span {
+  display: inline;
+  margin: 0;
+}
+.mpj input {
+  display: inline-block;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.mps2 {
+  min-width: 0;
+}
+.mps2 span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mps2::after {
+  display: none;
+}
+.mpj {
+  flex: none;
+}
+.mpj input {
+  width: auto;
+  max-width: 120px;
+}
+
+/* ===== Daftar Lin ===== */
+#lday {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-bottom: 8px;
+}
+#lday button {
+  white-space: normal;
+  line-height: 1.2;
+  min-height: 40px;
+}
+/* Ringkasan: tiap baris bisa diketuk untuk membuka lin */
+button.ovr {
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 12px 0;
+  margin-top: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  gap: 8px 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+/* Batang di baris sendiri, selebar kartu */
+.ovr .ovt {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 8px;
+}
+.ovr + .ovr {
+  border-top: 1px solid var(--bd);
+}
+.ovr > b {
+  white-space: nowrap;
+  display: grid;
+  justify-items: end;
+}
+.ovr > b small {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--mu);
+}
+.ovn small {
+  display: block;
+  white-space: normal;
+}
+/* Kartu lin dilipat */
+details.lnc > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.lnc > summary::-webkit-details-marker {
+  display: none;
+}
+details.lnc > summary header {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+details.lnc > summary header > span:not(.ic) {
+  flex: 1;
+  min-width: 0;
+}
+details.lnc .lsum {
+  display: block;
+  margin-top: 2px;
+  color: var(--tx);
+  font-weight: 600;
+}
+details.lnc > summary .chev {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--mu);
+  border-bottom: 2px solid var(--mu);
+  transform: rotate(45deg);
+  margin: 0 6px 4px 0;
+  transition: transform 0.2s;
+}
+details.lnc[open] > summary .chev {
+  transform: rotate(-135deg);
+  margin-bottom: -4px;
+}
+.lnb .lsd {
+  margin: 10px 0;
+}
+.ldir {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 4px 0 10px;
+}
+.ldir button {
+  white-space: normal;
+  line-height: 1.2;
+  min-height: 40px;
+}
+.hd2 + .hd2 {
+  border-top: 0;
+  margin-top: 0;
+}
+.hw4 small.pr {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+}
+.hflat {
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  border-radius: var(--rc);
+  background: var(--soft);
+  font-size: 14px;
+}
+.hw4 {
+  border-radius: var(--rc);
+}
+
+/* Kotak periode: 2 x 2 di layar sempit agar jam dan angka tidak terpotong */
+.hw4 {
+  gap: 1px;
+  background: var(--bd);
+  border: 1px solid var(--bd);
+  overflow: hidden;
+}
+.hw4 > div {
+  background: var(--card);
+  border: 0 !important;
+}
+@container (max-width: 520px) {
+  .hw4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .hw4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

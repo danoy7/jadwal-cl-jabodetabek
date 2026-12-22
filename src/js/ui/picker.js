@@ -24,14 +24,14 @@ function pkRow(c) {
 function pkRender() {
   const q = norm($('pkq').value);
   const ok = (c) =>
-    (!PKF || STL[c].includes(PKF)) &&
+    (!PKF || stl(c).includes(PKF)) &&
     (!q || norm(N[c]).includes(q) || norm(c) == q) &&
     !(PK && PK.ex == c);
   let h = '';
   if (!q && !PKF) {
     const r = RECENT.filter(ok);
-    if (r.length) h += `<li class="gh">Terakhir dipakai</li>` + r.map(pkRow).join('');
-    h += `<li class="gh">Semua stasiun (A-Z)</li>`;
+    if (r.length) h += `<li class="gh">Terakhir Dipakai</li>` + r.map(pkRow).join('');
+    h += `<li class="gh">Semua Stasiun (A–Z)</li>`;
   }
   const list = ALFA.filter(ok).sort((x, y) =>
     q ? +!norm(N[x]).startsWith(q) - +!norm(N[y]).startsWith(q) : 0,

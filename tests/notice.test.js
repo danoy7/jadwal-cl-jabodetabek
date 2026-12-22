@@ -53,5 +53,5 @@ test('JSON keluaran menu pengelola bisa dibaca ulang', () => {
   assert.deepEqual(back.items, items);
   assert.equal(back.updated, '2026-12-06');
   assert.equal(todayJkt(new Date('2026-12-06T18:30:00Z')), '2026-12-07');
-  assert.equal(fdate('2026-12-03'), '3 Des 2026');
+  assert.equal(fdate('2026-12-03'), '3 Desember 2026');
 });

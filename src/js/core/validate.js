@@ -19,6 +19,7 @@ const text = (v, re, what) => (typeof v === 'string' && re.test(v) ? v : fail(wh
 export function validateJadwal(d) {
   obj(d, 'bukan objek');
   text(d.updated, NAME, 'updated');
+  if (d.effective !== undefined) text(d.effective, NAME, 'effective');
   const lines = obj(d.lines, 'lines');
   for (const [k, l] of Object.entries(lines)) {
     if (!LINE.test(k)) fail('kode lintas ' + k);

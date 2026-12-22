@@ -3,7 +3,8 @@ import jadwal from '../../data/jadwal.json' with { type: 'json' };
 import transit from '../../data/transit.json' with { type: 'json' };
 import peta from '../../data/peta.json' with { type: 'json' };
 
-export const INFO = jadwal.updated; // tanggal pembaruan Gapeka
+export const INFO = jadwal.updated; // tanggal versi berkas jadwal
+export const EFF = jadwal.effective || ''; // tanggal Gapeka mulai berlaku
 export const LINES = jadwal.lines; // kode lintas -> { name, short, color, route }
 export const LK = Object.keys(jadwal.lines); // urutan lintas
 export const N = jadwal.stations; // kode stasiun -> nama
@@ -16,6 +17,7 @@ export const NT = jadwal.notes; // catatan khusus per KA
 export const ROWS = jadwal.rows; // baris Gapeka mentah
 export const LNM = transit.lines; // moda lain (MRT, LRT, KA Bandara)
 export const TRN = transit.stations; // moda lain per stasiun
+export const HIDEL = transit.hideLineIcon || {}; // ikon lin yang disembunyikan per stasiun
 export const MV = peta.viewBox; // bingkai peta
 export const MPIN = peta.pins; // kode -> { lintas: [x, y] }
 export const MLAB = peta.labels; // kode -> [x, y, anchor]

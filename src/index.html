@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Jadwal Commuter Line Jabodetabek · Semua Lintas</title>
+    <title>Jadwal Commuter Line Jabodetabek · Semua Lin</title>
     <meta
       name="description"
-      content="Jadwal KRL Commuter Line Jabodetabek semua lintas berdasarkan Gapeka 2026: cari rute dengan pindah KA, papan keberangkatan per stasiun, dan peta posisi KA."
+      content="Jadwal KRL Commuter Line Jabodetabek semua lin berdasarkan Gapeka 2026: cari rute dengan pindah KA, papan keberangkatan per stasiun, dan peta posisi KA."
     />
     <!--suppress HtmlUnknownTarget -->
     <script defer src="/_vercel/insights/script.js"></script>
     <meta http-equiv="Content-Security-Policy" content="{{CSP}}" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#0c6fd6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a3f86" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b4fa8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f2f5c" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <link rel="stylesheet" href="{{CSS_URL}}" />
@@ -24,7 +24,7 @@
         <img class="lg" alt="" src="{{LOGO_URL}}" />
         <div class="hi">
           <b role="heading" aria-level="1">Jadwal Commuter Line Jabodetabek</b
-          ><i>Timetable of Commuter Line Jabodetabek · semua lintas</i>
+          ><i>5 Lin KRL · Gapeka 2026</i>
         </div>
         <button class="thb bell" id="nbt" type="button" aria-label="Pemberitahuan">
           <svg viewBox="0 0 24 24">
@@ -38,40 +38,68 @@
     <main class="booting">
       <div class="n" id="boot" role="status">Memuat jadwal…</div>
 
-      <div class="seg" id="mn" role="tablist" aria-label="Menu utama">
-        <button role="tab" class="on" data-m="vc" type="button">Cari Jadwal</button
-        ><button role="tab" data-m="vs" type="button">Per Stasiun</button
-        ><button role="tab" data-m="vp" type="button">Peta</button
-        ><button role="tab" data-m="vl" type="button">Daftar Lin</button>
-      </div>
+      <nav class="seg" id="mn" role="tablist" aria-label="Menu utama">
+        <button role="tab" class="on" data-m="vc" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 5 5" /></svg
+          ><span>Cari Jadwal</span></button
+        ><button role="tab" data-m="vs" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M7 8h4M7 12h7M12 16v4M8 20h8" /></svg
+          ><span>Per Stasiun</span></button
+        ><button role="tab" data-m="vp" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" />
+            <path d="M9 4v14M15 6v14" /></svg
+          ><span>Peta</span></button
+        ><button role="tab" data-m="vl" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 18V12M9 18V7M14 18v-8M19 18V4" /></svg
+          ><span>Daftar Lin</span>
+        </button>
+      </nav>
 
       <section id="vc" aria-label="Cari jadwal">
         <div id="nban"></div>
         <div class="tour" id="tour" hidden>
-          <b>Pertama kali memakai?</b>
+          <b>Pertama Kali Memakai?</b>
           <ol>
-            <li>Pilih stasiun asal dan tujuan di lintas mana pun.</li>
-            <li>Atur jam berangkat, lalu tekan Lihat jadwal.</li>
+            <li>Pilih stasiun asal dan tujuan di lin mana pun.</li>
+            <li>Atur jam berangkat, lalu tekan <b>Lihat Jadwal</b>.</li>
             <li>Ketuk kartu jadwal untuk melihat stasiun singgah, tempat pindah KA, dan tarif.</li>
           </ol>
           <button id="tourx" type="button">Mengerti</button>
         </div>
-        <div class="fv" id="fv"></div>
         <div class="f route">
           <button class="sel" id="a" type="button">
             <small>Stasiun Asal</small><b></b><span class="ics"></span>
           </button>
-          <button class="sw" id="sw" type="button" aria-label="Tukar asal dan tujuan">⇄</button>
+          <button class="sw" id="sw" type="button" aria-label="Tukar asal dan tujuan">
+            <svg class="si" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 20V4L4 8M16 4v16l4-4" />
+            </svg>
+          </button>
           <button class="sel" id="b" type="button">
-            <small>Stasiun Tujuan</small><b></b><span class="ics"></span>
+            <small>Stasiun Tujuan</small><b></b><span class="ics"></span><i class="ln2"></i>
           </button>
         </div>
         <div class="f tm" id="tm">
-          <label class="tm1">Dari Jam<input id="t1" type="time" value="06:00" /></label>
-          <label class="tm1">Sampai Jam<input id="t2" type="time" value="07:00" /></label>
-          <button class="nw" id="now" type="button">Sekarang</button>
-          <div class="arr">
-            <label for="t3">Atau, harus tiba paling lambat jam</label>
+          <div class="tmh">
+            <span class="lbl">Waktu Berangkat</span>
+            <button class="nw" id="now" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5V12l3 2" /></svg
+              >Sekarang
+            </button>
+          </div>
+          <label class="tm1">Mulai Pukul<input id="t1" type="time" value="06:00" /></label>
+          <label class="tm1">Sampai Pukul<input id="t2" type="time" value="07:00" /></label>
+          <details class="arr ard" id="ard">
+            <summary>Atur Waktu Tiba <small>(tidak wajib)</small></summary>
+            <label for="t3">Harus Tiba Paling Lambat Pukul</label>
             <div class="arw">
               <input id="t3" type="time" /><button
                 type="button"
@@ -81,28 +109,27 @@
                 ×
               </button>
             </div>
-          </div>
+          </details>
           <div class="arr">
-            <span class="lbl">Jenis hari</span>
+            <span class="lbl">Jenis Hari</span>
             <div class="seg sm" id="day" role="group" aria-label="Jenis hari">
-              <button data-d="K" type="button">Hari kerja</button
-              ><button data-d="L" type="button">Sabtu, Minggu &amp; libur</button>
+              <button data-d="K" type="button">Hari Kerja</button
+              ><button data-d="L" type="button">Sabtu, Minggu, dan Libur</button>
             </div>
             <span class="dayn" id="dayn"></span>
           </div>
         </div>
-        <button class="go" id="go" type="button">Lihat jadwal</button>
+        <button class="go" id="go" type="button">Lihat Jadwal</button>
         <div class="seg" id="g" role="group" aria-label="Filter rute" style="margin-top: 12px">
-          <button class="on" data-v="" type="button">Semua rute</button
+          <button class="on" data-v="" type="button">Semua Rute</button
           ><button data-v="1" type="button">Langsung</button
           ><button data-v="2" type="button">Pindah KA</button>
         </div>
-        <div class="act"><button id="fvb" type="button">☆ Simpan rute</button></div>
         <div class="n" id="s"></div>
         <div id="sum"></div>
         <div class="n wn" id="w"></div>
         <div id="o"></div>
-        <button class="lnk" data-go="vh" type="button">Arti istilah dan bantuan ›</button>
+        <button class="lnk" data-go="vh" type="button">Arti Istilah dan Bantuan ›</button>
         <div class="n" data-foot></div>
       </section>
 
@@ -114,34 +141,44 @@
         </div>
         <div class="sti" id="shi"></div>
         <div class="seg" id="pm" role="group" aria-label="Tampilan per stasiun">
-          <button data-pm="L" type="button">Seharian</button
-          ><button class="on" data-pm="B" type="button">Papan</button>
+          <button class="on" data-pm="B" type="button">Berangkat Terdekat</button
+          ><button data-pm="L" type="button">Jadwal Seharian</button>
         </div>
         <div id="pbd" role="region" aria-label="Papan keberangkatan"></div>
         <div id="pls" hidden>
-          <div class="seg wrap" id="pg" role="group" aria-label="Pilih lintas dan arah"></div>
+          <div id="pg" role="group" aria-label="Pilih lin dan arah"></div>
           <div class="n" id="pn"></div>
           <div id="pp"></div>
         </div>
-        <button class="lnk" data-go="vh" type="button">Arti istilah dan bantuan ›</button>
+        <button class="lnk" data-go="vh" type="button">Arti Istilah dan Bantuan ›</button>
         <div class="n" data-foot></div>
       </section>
 
       <section id="vp" hidden aria-label="Peta rute">
-        <div class="mpn" role="note">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3 2.5 20h19z" />
-            <path d="M12 10v5M12 17.6v.1" /></svg
-          ><span
-            ><b>Posisi KA di peta adalah perkiraan</b> berdasarkan Gapeka,
-            <b>bukan posisi sebenarnya (bukan GPS)</b>. Ketuk KA atau stasiun untuk melihat
-            detailnya.</span
+        <div class="mpt">
+          <button type="button" class="sel mps2" id="mpq">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 5 5" /></svg
+            ><span>Cari Stasiun</span>
+          </button>
+          <label class="mpj"
+            ><span>Pukul</span
+            ><input id="mpt" type="time" aria-label="Lihat posisi KA pada jam" /><button
+              type="button"
+              id="mpn"
+              hidden
+            >
+              Sekarang
+            </button></label
           >
         </div>
-        <div class="seg wrap" id="mpf" role="group" aria-label="Tampilkan lintas"></div>
+        <div class="seg wrap" id="mpf" role="group" aria-label="Tampilkan lin"></div>
         <div class="mpw">
           <div class="mpbar">
-            <span class="mpc" id="mpc"></span>
+            <span class="mpc"
+              ><b id="mpc"></b><small>Perkiraan menurut jadwal, bukan GPS</small></span
+            >
             <div class="zm">
               <button type="button" id="zo" aria-label="Perkecil">−</button
               ><button type="button" id="zi" aria-label="Perbesar">+</button>
@@ -154,24 +191,23 @@
               aria-label="Peta rute Commuter Line Jabodetabek dengan perkiraan posisi KA"
             ></svg>
           </div>
+          <div class="mkey" id="mlg"></div>
         </div>
         <div class="mpi" id="mpi" aria-live="polite"></div>
-        <div class="mpl">
-          <span>Stasiun pudar tidak dilayani jadwal ini</span><span>&#9650; arah jalan KA</span>
-        </div>
-        <div class="lgd2" id="mlg"></div>
-        <button class="lnk" data-go="vh" type="button">Arti istilah dan bantuan ›</button>
+        <button class="lnk" data-go="vh" type="button">Arti Istilah dan Bantuan ›</button>
       </section>
 
       <section id="vl" hidden aria-label="Daftar lin">
+        <div class="seg sm" id="lday" role="group" aria-label="Jenis hari">
+          <button data-d="K" type="button">Hari Kerja</button
+          ><button data-d="L" type="button">Sabtu, Minggu, dan Libur</button>
+        </div>
         <p class="n">
-          Ringkasan tiap lin untuk <b id="lday"></b>: jumlah KA, KA pertama dan terakhir, dan
-          <b>headway</b> (selang waktu antar-KA) di stasiun yang paling banyak dilalui. Pilih
-          stasiun di tiap lin untuk melihat headway di stasiun Anda, dan cek daftar relasi untuk
-          melihat KA mana saja yang ikut dihitung.
+          Ringkasan tiap lin: jumlah KA, jam operasi, dan seberapa sering KA datang. Ketuk lin untuk
+          melihat rinciannya.
         </p>
         <div id="lns"></div>
-        <button class="lnk" data-go="vh" type="button">Arti istilah dan bantuan ›</button>
+        <button class="lnk" data-go="vh" type="button">Arti Istilah dan Bantuan ›</button>
         <div class="n" data-foot></div>
       </section>
 
@@ -179,136 +215,125 @@
         <h2 class="vt">Pemberitahuan</h2>
         <div id="nls"></div>
         <p class="n" id="nsrc"></p>
-        <button class="lnk" id="nkb" type="button">Menu pengelola ›</button>
-        <div id="nk" hidden>
-          <h2 class="vt">Menu pengelola</h2>
-          <p class="n">
-            Tulis atau ubah pemberitahuan di sini. Perubahan tersimpan sebagai
-            <b>draf di perangkat ini</b>. Agar terlihat oleh semua pengguna, salin atau unduh
-            hasilnya lalu ganti berkas <code>data/pemberitahuan.json</code> di hosting (atau
-            <code>src/data/pemberitahuan.json</code> di proyek) dan deploy.
-          </p>
-          <div id="nkl"></div>
-          <form class="f one nf" id="nkf" autocomplete="off">
-            <input type="hidden" id="nfi" />
-            <label
-              >Judul<input
-                id="nft"
-                maxlength="90"
-                required
-                placeholder="Contoh: Gangguan sinyal di Manggarai"
-            /></label>
-            <label
-              >Isi<textarea
-                id="nfb"
-                maxlength="600"
-                rows="4"
-                placeholder="Jelaskan singkat apa yang terjadi dan apa yang perlu dilakukan penumpang"
-              ></textarea>
-            </label>
-            <div class="lbl">
-              Tingkat
-              <div class="seg sm" id="nfl" role="group" aria-label="Tingkat pemberitahuan">
-                <button type="button" data-v="info" class="on">Info</button
-                ><button type="button" data-v="penting">Penting</button
-                ><button type="button" data-v="gangguan">Gangguan</button>
-              </div>
-            </div>
-            <div class="lbl">
-              Lin terkait (boleh kosong)
-              <div class="seg wrap" id="nfn" role="group" aria-label="Lin terkait"></div>
-            </div>
-            <div class="f2">
-              <label>Berlaku mulai<input id="nff" type="date" /></label
-              ><label>Sampai<input id="nfu" type="date" /></label>
-            </div>
-            <div class="nfa">
-              <button type="submit" class="go" id="nfs">Simpan ke draf</button
-              ><button type="button" class="ghost" id="nfc">Batal</button>
-            </div>
-          </form>
-          <div class="nkx">
-            <button type="button" id="nkc">Salin JSON</button
-            ><button type="button" id="nkd">Unduh pemberitahuan.json</button
-            ><button type="button" id="nkr">Buang draf</button>
-          </div>
-          <p class="n" id="nkm" role="status"></p>
-        </div>
         <button class="lnk" data-go="vc" type="button">‹ Kembali ke Cari Jadwal</button>
       </section>
 
       <section id="vh" hidden aria-label="Bantuan">
         <div class="bt">
-          <h3>Cara memakai</h3>
+          <h3>Cara Memakai</h3>
           <ol>
-            <li>Pilih stasiun asal dan tujuan dari lintas mana saja.</li>
+            <li>Pilih stasiun asal dan tujuan dari lin mana saja.</li>
             <li>
-              Atur jam berangkat, lalu tekan Lihat jadwal. Bila tidak ada KA langsung, aplikasi
-              menyusun rute dengan pindah KA.
+              Atur jam berangkat, lalu tekan <b>Lihat Jadwal</b>. Bila tidak ada KA langsung,
+              aplikasi menyusun rute dengan pindah KA.
             </li>
             <li>
               Ketuk kartu jadwal untuk melihat stasiun singgah, petunjuk peron, dan tempat pindah
               KA.
             </li>
             <li>
-              Pakai Per Stasiun untuk melihat semua KA yang berangkat dari satu stasiun, per lintas
-              dan arah.
+              Pakai Per Stasiun untuk melihat semua KA yang berangkat dari satu stasiun, per lin dan
+              arah.
             </li>
-            <li>Buka Peta untuk melihat posisi KA yang sedang berjalan menurut jadwal.</li>
+            <li>
+              Buka Peta untuk melihat perkiraan posisi KA menurut jadwal, sekarang atau pada jam
+              lain (isi kolom Pukul). Tombol Cari Stasiun membawa peta ke stasiun yang dicari.
+            </li>
+            <li>
+              Buka Daftar Lin untuk melihat seberapa sering KA datang (selang antar-KA) dan rute KA
+              di tiap lin.
+            </li>
+            <li>
+              Ikon lonceng berisi pemberitahuan dari pengelola aplikasi, misalnya perubahan jadwal.
+            </li>
           </ol>
-          <h3>Jenis hari</h3>
+          <h3>Jenis Hari</h3>
           <p>
-            KA yang nomornya berakhiran F <b>batal pada Sabtu, Minggu, dan Libur Nasional</b>. Jenis
-            hari dipilih otomatis dari tanggal; pada libur nasional pilih sendiri
-            <i>Sabtu, Minggu &amp; libur</i>.
+            KA yang nomornya berakhiran F <b>batal pada hari Sabtu, Minggu, dan libur nasional</b>.
+            Jenis hari dipilih otomatis dari tanggal, termasuk libur nasional menurut SKB 3 Menteri.
+            Cuti bersama dihitung hari kerja karena Gapeka hanya menyebut libur nasional; bila KAI
+            Commuter mengumumkan lain, pilih sendiri <i>Sabtu, Minggu, dan libur</i>. Lewat tengah
+            malam sampai pukul 03.00, KA masih mengikuti jadwal hari sebelumnya.
           </p>
-          <h3>Arti istilah</h3>
+          <h3>Arti Istilah</h3>
           <div class="gl">
             <dl>
-              <dt>Full Racket</dt>
+              <dt>Tetap di Kereta (<i>Full Racket</i>)</dt>
               <dd>
                 Rangkaian kereta yang sama berlanjut menjadi KA berikutnya di Kampung Bandan,
                 sehingga penumpang tidak perlu pindah kereta.
               </dd>
-              <dt>Lanjut sebagai KA lain</dt>
+              <dt>Lanjut sebagai KA Lain</dt>
               <dd>
                 Rangkaian berganti nomor di stasiun akhir lalu berangkat lagi, misalnya
                 Tangerang–Duri berlanjut ke Manggarai.
               </dd>
-              <dt>Ls (langsung)</dt>
-              <dd>KA tidak berhenti di stasiun tersebut.</dd>
+              <dt>Tidak Berhenti (Ls, Langsung)</dt>
+              <dd>KA melintas tanpa berhenti di stasiun tersebut. Jamnya ditandai “–”.</dd>
               <dt>Pindah KA</dt>
               <dd>
                 Turun lalu naik KA lain di stasiun yang sama. Aplikasi memberi waktu minimal 4 menit
                 untuk berpindah peron.
               </dd>
-              <dt>Penanda kuning ▼</dt>
+              <dt>Penanda Kuning ▼</dt>
               <dd>Perkiraan posisi KA saat ini menurut jadwal, bukan GPS.</dd>
-              <dt>Ikon layanan</dt>
-              <dd class="lgd" id="hl"></dd>
-              <dt>Kode stasiun</dt>
+              <dt>Segera/Berangkat (Berangkat Terdekat)</dt>
               <dd>
-                Huruf lintas dan nomor stasiun seperti di peta resmi, misalnya B9 untuk Manggarai di
+                “dalam 5 menit”: waktu sampai KA dijadwalkan berangkat. Segera: 3 menit lagi atau
+                kurang. Berangkat: jam keberangkatannya sudah tiba menurut jadwal.
+              </dd>
+              <dt>Kampung Bandan → Bekasi</dt>
+              <dd>
+                KA berganti nomor di stasiun pertama lalu lanjut ke stasiun kedua. Penumpang tetap
+                di kereta, tidak perlu pindah.
+              </dd>
+              <dt>Tersingkat</dt>
+              <dd>
+                Waktu tempuh paling singkat di antara hasil pencarian (bukan yang paling awal).
+              </dd>
+              <dt>Kartu Pudar dengan Tanda ⓘ</dt>
+              <dd>
+                Berangkat lebih awal tapi tidak tiba lebih cepat dari keberangkatan sesudahnya,
+                biasanya karena menunggu lama saat pindah KA. Tetap ditampilkan agar Anda tahu
+                alasannya.
+              </dd>
+              <dt>Selang Antar-KA (<i>Headway</i>)</dt>
+              <dd>
+                Selang waktu antara dua KA yang berurutan di satu stasiun. Makin kecil angkanya,
+                makin sering KA datang.
+              </dd>
+              <dt>Jumlah KA</dt>
+              <dd>
+                Dihitung per nomor KA. KA yang berganti nomor di tengah perjalanan tanpa pindah
+                kereta dihitung dua kali, jadi angkanya sedikit lebih besar daripada jumlah
+                perjalanan yang diumumkan KAI Commuter.
+              </dd>
+              <dt>Ikon Layanan</dt>
+              <dd class="lgd" id="hl"></dd>
+              <dt>Kode Stasiun</dt>
+              <dd>
+                Huruf lin dan nomor stasiun seperti di peta resmi, misalnya B9 untuk Manggarai di
                 Lin Bogor.
               </dd>
-              <dt>Stasiun singgah</dt>
+              <dt>Stasiun Singgah</dt>
               <dd>Stasiun yang disinggahi KA di antara stasiun naik dan stasiun turun Anda.</dd>
               <dt>Gapeka</dt>
-              <dd>Grafik perjalanan kereta api, yaitu jadwal resmi yang berlaku.</dd>
+              <dd>Grafik Perjalanan Kereta Api, yaitu jadwal resmi yang berlaku.</dd>
             </dl>
           </div>
           <h3>Tarif</h3>
           <p>
-            Rp3.000 untuk 25 km pertama, ditambah Rp1.000 setiap 10 km berikutnya. Nominal tarif di
-            aplikasi ini hanya perkiraan dari jarak antarstasiun; tarif sebenarnya mengikuti
-            ketentuan KAI Commuter.
+            Rp3.000 untuk 25 km pertama, ditambah Rp1.000 setiap 10 km berikutnya. Penyandang
+            disabilitas dengan kartu terdaftar membayar tarif khusus Rp2.000 untuk semua jarak
+            (berlaku sejak 3 Desember 2026). Nominal tarif di aplikasi ini hanya perkiraan dari
+            jarak antarstasiun; tarif sebenarnya mengikuti ketentuan KAI Commuter.
           </p>
-          <h3>Sumber dan gangguan</h3>
+          <h3>Sumber dan Gangguan</h3>
           <p>
             Jadwal berdasarkan Gapeka 2026 (<span data-upd></span>) dan dapat berubah sewaktu-waktu.
             Sumber: <a href="https://www.kci.id/" target="_blank" rel="noopener">kci.id</a>.
-            Gangguan dan keterlambatan hari ini tidak tampil di sini; cek di kci.id atau akun resmi
-            @commuterline.
+            Gangguan dan keterlambatan hari ini tidak tampil di sini; periksa di kci.id atau akun
+            resmi @commuterline.
           </p>
         </div>
         <button class="lnk" data-go="vc" type="button">‹ Kembali ke Cari Jadwal</button>
@@ -329,7 +354,7 @@
           spellcheck="false"
           aria-label="Cari stasiun"
         />
-        <div class="seg wrap" id="pkf" role="group" aria-label="Saring lintas"></div>
+        <div class="seg wrap" id="pkf" role="group" aria-label="Saring lin"></div>
         <ul id="pkl" role="listbox" aria-label="Daftar stasiun"></ul>
       </div>
     </div>

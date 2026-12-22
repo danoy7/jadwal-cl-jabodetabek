@@ -8,7 +8,7 @@
 }
 .sti small {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--mu);
 }
 .sti b {
@@ -17,7 +17,7 @@
 .fb {
   background: var(--card);
   border: 1px solid var(--bd);
-  border-radius: 14px;
+  border-radius: var(--rad);
   margin-bottom: 12px;
   overflow: hidden;
 }
@@ -27,38 +27,30 @@
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  background: var(--soft);
-  border-bottom: 3px solid var(--lc);
+  background: color-mix(in srgb, var(--lc) 12%, var(--card));
 }
 .fbh b {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: var(--hl);
+  font-size: 14.5px;
 }
 .fbc {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 14px;
-  font-weight: 700;
-  color: var(--hl);
-  letter-spacing: 0.06em;
   flex: none;
 }
 .fbg,
 .fr1 {
   display: grid;
-  grid-template-columns: 78px minmax(0, 1fr) 96px;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
 }
 .fbg {
   padding: 8px 14px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mu);
-  letter-spacing: 0.1em;
   border-bottom: 1px solid var(--bd);
 }
 .fbg span:last-child {
@@ -74,37 +66,15 @@
 .fbr .ti {
   white-space: nowrap;
 }
-.tl {
-  font-style: normal;
-  display: inline-block;
-  min-width: 13px;
-  margin-right: 1px;
-  padding: 4px 1px;
-  background: var(--soft);
-  border: 1px solid var(--bd);
-  border-radius: 4px;
-  text-align: center;
-  position: relative;
-  color: var(--hl);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+/* Jam keberangkatan: angka polos sejajar agar mudah dibaca sekilas */
+.ti {
+  font-size: 20px;
   font-weight: 700;
-  font-size: 15px;
-  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
-.tl::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--bd);
-}
+.tl,
 .tc {
   font-style: normal;
-  font-weight: 700;
-  color: var(--hl);
-  margin: 0 1px;
 }
 .dn b {
   display: block;
@@ -113,6 +83,7 @@
 .dn small {
   font-size: 12px;
   color: var(--mu);
+  line-height: 1.35;
 }
 .stt {
   justify-self: end;
@@ -130,7 +101,7 @@
 }
 .stt.go {
   background: var(--ok);
-  color: #fff;
+  color: var(--onok);
   animation: blink 1.2s infinite;
 }
 @keyframes blink {
@@ -141,7 +112,7 @@
 .fi {
   margin-top: 7px;
   padding-top: 6px;
-  border-top: 1px dashed var(--bd);
+  border-top: 1px solid var(--bd);
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -162,7 +133,7 @@
 .tb {
   background: var(--card);
   border: 1px solid var(--bd);
-  border-radius: 12px;
+  border-radius: var(--rad);
   overflow: hidden;
 }
 .tb > div {
@@ -210,7 +181,7 @@
 }
 .tb > div.lst {
   background: var(--warnbg);
-  box-shadow: inset 3px 0 0 #e07b00;
+  box-shadow: inset 3px 0 0 var(--warn);
 }
 
 /* Daftar lintas */
@@ -273,11 +244,9 @@
 }
 .bh {
   margin: 12px 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mu);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 .lst {
   list-style: none;
@@ -339,5 +308,5 @@
   text-align: right;
 }
 .lst button:hover .nm {
-  color: var(--pri);
+  color: var(--hl);
 }

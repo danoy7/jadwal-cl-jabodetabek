@@ -40,32 +40,43 @@ export const MODULES = [
   'js/ui/stasiun.js',
   'js/ui/peta.js',
   'js/ui/lintas.js',
+  'js/ui/noticecard.js',
   'js/ui/notice.js',
   'js/ui/nav.js',
+];
+// Halaman pengelola (/pengelola): bundel kecil terpisah, tidak dimuat oleh aplikasi penumpang.
+export const ADMIN_MODULES = [
+  'js/core/escape.js',
+  'js/core/notice.js',
+  'js/ui/noticecard.js',
+  'js/admin/pengelola.js',
 ];
 export const STYLES = ['base.css', 'components.css', 'board.css', 'map.css', 'skin.css'];
 
 // Mengubah modul ESM menjadi satu skrip: JSON kecil diinline, jadwal.json dimuat saat berjalan,
 // import dibuang, export dilepas. Seluruhnya dibungkus fungsi async agar bisa menunggu data.
+function transform(m) {
+  let code = read(m);
+  code = code.replace(
+    /import\s+(\w+)\s+from\s+'([^']+\.json)'\s+with\s+\{\s*type:\s*'json'\s*\};?/g,
+    (_, name, file) => {
+      if (file.endsWith('/jadwal.json')) return ''; // `jadwal` disediakan pemuat di bawah
+      const json = JSON.stringify(JSON.parse(readFileSync(join(dirname(src(m)), file), 'utf8')));
+      return `const ${name}=${json};`;
+    },
+  );
+  code = code.replace(/^import\s[^;]+;\s*$/gm, '');
+  code = code.replace(/^export\s+(?=(const|let|function|class|async)\b)/gm, '');
+  return `/* ${m} */\n${code}`;
+}
+
+export function bundleAdmin(lines) {
+  const body = ADMIN_MODULES.map(transform).join('\n');
+  return `(() => {\nconst ADMIN_LINES = ${JSON.stringify(lines)};\n${body}\n})();\n`;
+}
+
 export function bundleJs(modules = MODULES) {
-  const body = modules
-    .map((m) => {
-      let code = read(m);
-      code = code.replace(
-        /import\s+(\w+)\s+from\s+'([^']+\.json)'\s+with\s+\{\s*type:\s*'json'\s*\};?/g,
-        (_, name, file) => {
-          if (file.endsWith('/jadwal.json')) return ''; // `jadwal` disediakan pemuat di bawah
-          const json = JSON.stringify(
-            JSON.parse(readFileSync(join(dirname(src(m)), file), 'utf8')),
-          );
-          return `const ${name}=${json};`;
-        },
-      );
-      code = code.replace(/^import\s[^;]+;\s*$/gm, '');
-      code = code.replace(/^export\s+(?=(const|let|function|class|async)\b)/gm, '');
-      return `/* ${m} */\n${code}`;
-    })
-    .join('\n');
+  const body = modules.map(transform).join('\n');
   const prelude = `/* pemuat */\n`;
   const loader =
     'installErrorBanner();\nlet jadwal;\ntry {\n  jadwal = await loadJadwal();\n} catch (e) {\n  showBootError(e);\n  return;\n}\n';
@@ -140,6 +151,26 @@ export function build() {
     .replace('{{LOGO_URL}}', name.logo)
     .replace('{{CSP}}', cspMeta());
   writeFileSync(join(out, 'index.html'), html);
+
+  // Halaman pengelola: dist/pengelola/ (dijaga middleware.js; tanpa sandi di Vercel = tertutup).
+  const lines = Object.fromEntries(
+    Object.entries(JSON.parse(jadwal).lines).map(([k, l]) => [
+      k,
+      { name: l.name, short: l.short, color: l.color, icon: l.icon },
+    ]),
+  );
+  const ajs = minify(bundleAdmin(lines), 'js');
+  name.admin = `app.${hash(ajs)}.js`;
+  mkdirSync(join(out, 'pengelola'), { recursive: true });
+  writeFileSync(join(out, 'pengelola', name.admin), ajs);
+  writeFileSync(
+    join(out, 'pengelola/index.html'),
+    read('pengelola.html')
+      .replace('{{CSS_URL}}', name.css)
+      .replace('{{LOGO_URL}}', name.logo)
+      .replace('{{ADMIN_JS}}', name.admin)
+      .replace('{{CSP}}', cspMeta()),
+  );
   writeFileSync(join(out, 'vercel.json'), vercelJson());
   writeFileSync(join(root, 'vercel.json'), rootVercelJson());
   writeFileSync(join(out, '_headers'), headersFile());

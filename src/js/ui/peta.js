@@ -3,6 +3,7 @@ let MPF = new Set(LK); // lintas yang ditampilkan
 let MSEL = null; // nomor KA yang dipilih
 let MZ = window.innerWidth < 700 ? 2.2 : 1; // tingkat zoom
 let MFIRST = true;
+let MT = null; // jam pilihan pengguna (menit jam dinding); null = sekarang
 const MCOL = Object.fromEntries(LK.map((k) => [k, lc(k)]));
 const MICON = Object.fromEntries(LK.map((k) => [k, LINES[k].icon]));
 
@@ -156,6 +157,8 @@ function zoom(z) {
   const cy = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
   MZ = Math.max(1, Math.min(4, z));
   $('mps').style.width = MZ * 100 + '%';
+  // Kode stasiun di dalam titik terlalu kecil untuk dibaca saat peta kecil: tampilkan saat diperbesar.
+  $('mps').classList.toggle('lo', MZ * box.clientWidth < 1500);
   box.style.height = MZ <= 1 ? 'auto' : '';
   if (MFIRST && box.clientWidth) {
     // tampilan awal berpusat di sekitar Manggarai
@@ -172,7 +175,7 @@ $('zo').onclick = () => zoom(MZ / 1.4);
 
 $('mpf').innerHTML = LK.map(
   (k) =>
-    `<button class="chip on" type="button" data-l="${k}">${ico(k, 'sm')}${esc(LINES[k].short)}</button>`,
+    `<button class="on" type="button" data-l="${k}" aria-pressed="true">${ico(k, 'xs')}${esc(LINES[k].short)}</button>`,
 ).join('');
 $('mpf').addEventListener('click', (e) => {
   const b = e.target.closest('button');
@@ -184,20 +187,25 @@ $('mpf').addEventListener('click', (e) => {
   if (!MPF.size) MPF = new Set(LK);
   $('mpf')
     .querySelectorAll('button')
-    .forEach((x) => x.classList.toggle('on', MPF.has(x.dataset.l)));
+    .forEach((x) => {
+      x.classList.toggle('on', MPF.has(x.dataset.l));
+      x.setAttribute('aria-pressed', MPF.has(x.dataset.l));
+    });
   $('mps')
     .querySelectorAll('.mln path')
     .forEach((p) => p.classList.toggle('dim', !MPF.has(p.dataset.l)));
   mapUpd();
 });
 $('mlg').innerHTML =
-  LK.map((k) => `<span class="i">${ico(k, 'sm')}${esc(LINES[k].name)}</span>`).join('') +
-  `<span class="i"><i class="airk" aria-hidden="true"></i>${modeIco('A', 'sm')}Transit ke ${esc(LNM.A[1])}</span>`;
+  `<span><svg viewBox="-16 -16 32 32" aria-hidden="true"><circle r="11" class="k-st"/></svg>Stasiun</span>` +
+  `<span><svg viewBox="-20 -13 40 26" aria-hidden="true"><rect x="-17" y="-10" width="34" height="20" rx="10" class="k-tr"/><path d="M-5 -5.5 L7 0 L-5 5.5z" fill="#fff"/></svg>KA berjalan (arah panah)</span>` +
+  `<span><svg viewBox="-16 -16 32 32" aria-hidden="true"><circle r="11" class="k-st fd"/></svg>Pudar: tidak dilayani</span>` +
+  `<span>${modeIco('A', 'xs')}Transit KA Bandara</span>`;
 
 function mapUpd() {
   if ($('vp').hidden) return;
   if (!$('mps').firstChild) drawMap();
-  const n0 = nowF();
+  const n0 = MT == null ? nowF() : MT;
   const n = opMin(Math.floor(n0)) + (n0 % 1);
   const P = positions(
     TK.filter((t) => MPF.has(t.line)),
@@ -208,15 +216,18 @@ function mapUpd() {
     const line = p.t.line;
     const [x, y, ang] = p.at ? [...pinOf(p.at, line), 0] : along(pathPts(line, p.a, p.b), p.f);
     const sel = MSEL == p.t.no;
-    h += `<g class="tr${sel ? ' sel' : ''}" data-no="${esc(p.t.no)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="0" role="button" aria-label="KA ${esc(p.t.no)} tujuan ${esc(dst(p.t))}"><circle r="${sel ? 17 : 13}" style="fill:${lc(line)}"/>${p.at ? '<circle r="3.4" class="dt"/>' : `<path d="M-4.5 -5 L6 0 L-4.5 5z" transform="rotate(${((ang * 180) / Math.PI).toFixed(0)})"/>`}</g>`;
+    const deg = ((ang * 180) / Math.PI).toFixed(0);
+    const sc = sel ? 1.3 : 1;
+    h += `<g class="tr${sel ? ' sel' : ''}" data-no="${esc(p.t.no)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${p.at ? 0 : deg}) scale(${sc})" tabindex="0" role="button" aria-label="KA ${esc(p.t.no)} tujuan ${esc(dst(p.t))}"><rect x="-17" y="-10" width="34" height="20" rx="10" style="fill:${lc(line)}"/>${p.at ? '<rect x="-6" y="-3" width="12" height="6" rx="3" class="dt"/>' : '<path d="M-5 -5.5 L7 0 L-5 5.5z" class="ar"/>'}</g>`;
   }
   $('mtr').innerHTML = h;
-  $('mpc').textContent = `${fm(Math.floor(n0))} · ${P.length} KA berjalan`;
+  $('mpc').textContent =
+    `${MT == null ? '' : 'Pukul '}${fm(Math.floor(n0))} · ${P.length} KA berjalan`;
   if (MSEL) mapInfo(MSEL, P);
 }
 
 function mapInfo(no, P) {
-  const p = (P || positions(TK, opMin(nowMin()))).find((x) => x.t.no == no);
+  const p = P.find((x) => x.t.no == no);
   const e = $('mpi');
   if (!p) {
     e.innerHTML = `<div class="mic">KA ${esc(no)} sudah tiba atau belum berangkat.</div>`;
@@ -253,4 +264,44 @@ $('mps').addEventListener('keydown', (e) => {
     e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   }
 });
-setInterval(mapUpd, 15000);
+setInterval(() => MT == null && mapUpd(), 15000);
+
+// Cari stasiun di peta: perbesar, geser ke stasiun itu, dan beri tanda sebentar.
+function mapFocus(c) {
+  const ps = Object.values(MPIN[c] || {});
+  if (!ps.length) return;
+  const [x, y] = ps[0];
+  zoom(Math.max(MZ, 2.6));
+  const box = $('mpbox');
+  const fx = (x - MV[0]) / MV[2],
+    fy = (y - MV[1]) / MV[3];
+  box.scrollLeft = fx * box.scrollWidth - box.clientWidth / 2;
+  box.scrollTop = fy * box.scrollHeight - box.clientHeight / 2;
+  box.scrollIntoView({ block: 'nearest' });
+  $('mps')
+    .querySelectorAll('.fh')
+    .forEach((e) => e.remove());
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  g.setAttribute('class', 'fh');
+  g.setAttribute('cx', x);
+  g.setAttribute('cy', y);
+  g.setAttribute('r', 30);
+  $('mps').appendChild(g);
+  setTimeout(() => g.remove(), 4000);
+}
+$('mpq').onclick = () => openPicker('Cari Stasiun di Peta', null, null, (c) => mapFocus(c));
+
+// Lihat perkiraan posisi KA pada jam lain (hari ini, jenis hari terpilih).
+$('mpt').onchange = () => {
+  const v = $('mpt').value;
+  MT = v ? mn(v.replace(':', '')) : null;
+  $('mpn').hidden = MT == null;
+  mapUpd();
+};
+$('mpn').onclick = (e) => {
+  e.preventDefault();
+  MT = null;
+  $('mpt').value = '';
+  $('mpn').hidden = true;
+  mapUpd();
+};

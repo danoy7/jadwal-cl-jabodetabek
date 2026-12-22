@@ -10,7 +10,7 @@ const html = readFileSync(dist('index.html'), 'utf8');
 
 test('index.html: kerangka kecil, tanpa penanda tersisa, merujuk aset berhash yang ada', () => {
   assert.ok(!html.includes('{{'));
-  assert.ok(r.html < 16_000, `kerangka ${r.html} byte`);
+  assert.ok(r.html < 18_000, `kerangka ${r.html} byte`); // isi Bantuan ikut di HTML
   for (const id of ['vc', 'vs', 'vp', 'vl', 'vn', 'vh', 'pbd', 'mps', 'go', 'boot', 'pk', 'day']) {
     assert.ok(html.includes(`id="${id}"`), id);
   }

@@ -9,8 +9,8 @@ import sys
 LINES = {
     "B": {"name": "Lin Bogor", "short": "Bogor", "icon": "B", "color": "#E21F26",
           "route": "Jakarta Kota – Bogor/Nambo"},
-    "K": {"name": "Lin Lingkar Cikarang", "short": "Cikarang", "icon": "C", "color": "#27AAE1",
-          "route": "Kampung Bandan – Jatinegara – Cikarang (lingkar)"},
+    "K": {"name": "Lin Cikarang", "short": "Cikarang", "icon": "C", "color": "#27AAE1",
+          "route": "Kampung Bandan – Cikarang, lewat Manggarai atau Pasar Senen"},
     "R": {"name": "Lin Rangkasbitung", "short": "Rangkasbitung", "icon": "R", "color": "#8CC63F",
           "route": "Tanah Abang – Rangkasbitung"},
     "T": {"name": "Lin Tangerang", "short": "Tangerang", "icon": "T", "color": "#B5651D",
@@ -191,8 +191,9 @@ def main(src, dst):
             assert frozenset((a, b)) in pairs, (k, a, b)
 
     out = {
-        "_info": "Gapeka 2026 KAI Commuter, update 3 Desember 2026",
+        "_info": "Gapeka 2026 KAI Commuter, berlaku sejak 1 Desember 2026, versi berkas 3 Desember 2026",
         "updated": "3 Desember 2026",
+        "effective": "1 Desember 2026",
         "lines": LINES,
         "stations": {c: STATIONS[c] for c in STATIONS if c in used},
         "patterns": patterns,

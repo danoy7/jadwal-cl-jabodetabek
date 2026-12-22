@@ -23,12 +23,18 @@ const dayUi = () => {
     .querySelectorAll('#day button')
     .forEach((b) => b.classList.toggle('on', b.dataset.d == DAY));
   const auto = dayType();
-  $('dayn').textContent =
+  const why = dayReason();
+  const nm = (d) => (d == 'L' ? '"Sabtu, Minggu, dan Libur"' : '"Hari Kerja"');
+  const dn = $('dayn');
+  dn.classList.toggle('warn', DAY != auto);
+  dn.innerHTML =
     DAY == auto
-      ? DAY == 'L'
-        ? 'Dipilih otomatis: hari ini akhir pekan.'
-        : 'Dipilih otomatis. Saat libur nasional, pilih "Sabtu, Minggu & libur".'
-      : 'Dipilih manual.';
+      ? esc(why ? `Dipilih otomatis: hari ini ${why}.` : 'Dipilih otomatis: hari ini hari kerja.')
+      : `<b>Bukan jadwal hari ini.</b> Anda melihat jadwal ${nm(DAY)}, sedangkan hari ini ${esc(
+          why || 'hari kerja',
+        )} memakai jadwal ${nm(auto)}. <button type="button" id="dayr">Kembali ke Jadwal Hari Ini</button>`;
+  const r = $('dayr');
+  if (r) r.onclick = () => setDay(auto);
 };
 document.querySelectorAll('#day button').forEach(
   (b) =>
@@ -80,11 +86,10 @@ try {
   setStp(PS, isSt(s) ? s : 'MRI');
   stInfo();
 }
-t1.value = fm(nowMin());
+t1.value = fmIn(nowMin());
 plus2();
-rfv();
 if (/^#r=/.test(location.hash)) go();
-else $('s').textContent = 'Pilih stasiun dan jam, lalu tekan Cari jadwal.';
+else $('s').textContent = 'Pilih stasiun dan jam, lalu tekan Lihat jadwal.';
 
 // Aksesibilitas: status tombol (kelas .on) disalin ke atribut ARIA.
 {

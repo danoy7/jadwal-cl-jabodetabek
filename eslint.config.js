@@ -40,14 +40,22 @@ const browser = Object.fromEntries(
   ].map((k) => [k, 'readonly']),
 );
 const node = Object.fromEntries(
-  ['process', 'console', 'URL', 'Buffer', 'TextEncoder', 'TextDecoder', 'structuredClone'].map(
-    (k) => [k, 'readonly'],
-  ),
+  [
+    'process',
+    'console',
+    'URL',
+    'Buffer',
+    'TextEncoder',
+    'TextDecoder',
+    'structuredClone',
+    'Request',
+  ].map((k) => [k, 'readonly']),
 );
 
 // Modul inti (ESM, tanpa DOM) wajib bersih. Lapisan UI masih satu lingkup skrip bersama.
 const core = [
   'INFO',
+  'EFF',
   'LINES',
   'LK',
   'N',
@@ -60,6 +68,7 @@ const core = [
   'ROWS',
   'LNM',
   'TRN',
+  'HIDEL',
   'MV',
   'MAIR',
   'MPIN',
@@ -71,10 +80,14 @@ const core = [
   'MEX',
   'mn',
   'fm',
+  'fmIn',
   'dm',
   'nowMin',
   'nowF',
   'dayType',
+  'dayReason',
+  'opDate',
+  'HOLIDAYS',
   'opMin',
   'DAY_CUT',
   'T',
@@ -160,9 +173,44 @@ export default [
     },
   },
   {
-    files: ['scripts/**/*.js'],
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...node } },
+    files: ['scripts/**/*.js', 'middleware.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...node,
+        Response: 'readonly',
+        Request: 'readonly',
+        Headers: 'readonly',
+        setTimeout: 'readonly',
+      },
+    },
     rules: { 'no-undef': 'error', 'no-unused-vars': 'error' },
+  },
+  {
+    // Halaman pengelola: satu lingkup skrip bersama escape.js, notice.js, dan noticecard.js.
+    files: ['src/js/admin/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'script',
+      globals: {
+        ...browser,
+        ADMIN_LINES: 'readonly',
+        esc: 'readonly',
+        LEVELS: 'readonly',
+        validateNotice: 'readonly',
+        validateNotices: 'readonly',
+        todayJkt: 'readonly',
+        activeNotices: 'readonly',
+        noticesJson: 'readonly',
+        fdate: 'readonly',
+        nCard: 'readonly',
+      },
+    },
+    rules: {
+      'no-undef': 'error',
+      'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none' }],
+    },
   },
   {
     files: ['src/js/ui/**/*.js'],

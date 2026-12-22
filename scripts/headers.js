@@ -42,6 +42,7 @@ export const SECURITY = {
 
 const IMMUTABLE = 'public, max-age=31536000, immutable';
 export function cacheControl(path) {
+  if (path === '/pengelola' || path.startsWith('/pengelola/')) return 'no-store';
   if (path === '/data/version.json') return 'no-cache';
   if (path === '/sw.js') return 'no-cache';
   if (path.startsWith('/assets/') || /^\/data\/jadwal\..+\.json$/.test(path)) return IMMUTABLE;
@@ -70,6 +71,13 @@ const vercelHeaders = () => [
     headers: [{ key: 'Cache-Control', value: IMMUTABLE }],
   },
   { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+  {
+    source: '/pengelola/:path*',
+    headers: [
+      { key: 'Cache-Control', value: 'no-store' },
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+    ],
+  },
 ];
 
 // dist/vercel.json: untuk deploy dengan Root Directory = dist (tanpa build di Vercel).

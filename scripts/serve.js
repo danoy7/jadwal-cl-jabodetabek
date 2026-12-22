@@ -7,6 +7,7 @@ import { gzipSync } from 'node:zlib';
 import { extname, join, normalize, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECURITY, cacheControl } from './headers.js';
+import middleware from '../middleware.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = {
@@ -19,11 +20,30 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
-export function startServer({ dir = join(root, 'dist'), port = 0, gzip = true } = {}) {
+// Server uji lokal. Meniru Vercel: header dari headers.js, dan middleware.js untuk /pengelola
+// (kredensial dari `env`, bawaan process.env).
+export function startServer({
+  dir = join(root, 'dist'),
+  port = 0,
+  gzip = true,
+  env = process.env,
+} = {}) {
   const stats = {}; // jalur -> { n: jumlah permintaan, bytes: byte yang dikirim }
-  const server = createServer((req, res) => {
+  const server = createServer(async (req, res) => {
     let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path === '/pengelola' || path.startsWith('/pengelola/')) {
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(req.headers))
+        if (typeof v === 'string') headers.set(k, v);
+      const r = await middleware(new Request('http://127.0.0.1' + req.url, { headers }), env);
+      if (r) {
+        res.writeHead(r.status, { ...SECURITY, ...Object.fromEntries(r.headers) });
+        res.end(Buffer.from(await r.arrayBuffer()));
+        return;
+      }
+    }
     if (path.endsWith('/')) path += 'index.html';
+    else if (!extname(path) && existsSync(join(dir, path, 'index.html'))) path += '/index.html';
     const file = normalize(join(dir, path));
     if (!file.startsWith(dir) || !existsSync(file) || !statSync(file).isFile()) {
       res.writeHead(404).end('tidak ditemukan');

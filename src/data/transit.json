@@ -17,5 +17,9 @@
     "RW": ["A"],
     "DPB": ["A"],
     "BOO": ["A"]
+  },
+  "_hideLineIcon": "Ikon lin KRL yang tidak ditampilkan sebagai transit di stasiun tertentu (tampilan saja; jadwal KA tetap dipakai untuk pencarian rute).",
+  "hideLineIcon": {
+    "JAKK": ["K"]
   }
 }

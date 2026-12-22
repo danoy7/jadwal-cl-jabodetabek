@@ -97,6 +97,7 @@ const key = (j) => j.legs.map((l) => l.t.no + '@' + l.i + '-' + l.j).join('|');
 
 // Daftar perjalanan (boleh pindah KA) yang berangkat dari a antara lo dan hi.
 export function journeys(net, a, b, lo, hi, opt = {}) {
+  const { keepDominated, ...eopt } = opt;
   const deps = new Set();
   for (const t of net.trips)
     for (let k = 0; k < t.st.length - 1; k++) {
@@ -106,7 +107,7 @@ export function journeys(net, a, b, lo, hi, opt = {}) {
   const out = [];
   const seen = new Set();
   for (const t0 of [...deps].sort((x, y) => x - y)) {
-    const j = bestJourney(net, a, b, t0, opt);
+    const j = bestJourney(net, a, b, t0, eopt);
     if (!j || j.dep > hi) continue;
     const k = key(j);
     if (seen.has(k)) continue;
@@ -122,7 +123,19 @@ export function journeys(net, a, b, lo, hi, opt = {}) {
         o.legs.length <= j.legs.length &&
         (o.dep > j.dep || o.arr < j.arr || o.legs.length < j.legs.length),
     );
-  return out.filter((j) => !dominated(j)).sort((x, y) => x.dep - y.dep || x.arr - y.arr);
+  const keep = out.filter((j) => !dominated(j));
+  // keepDominated: perjalanan yang kalah tetap dikembalikan, ditandai `dom` = perjalanan yang lebih
+  // baik (berangkat lebih lambat dan tiba sama/lebih cepat), agar penumpang tahu kenapa tidak dipilih.
+  if (keepDominated) {
+    for (const j of out)
+      if (!keep.includes(j) && j.legs[0].t.st[j.legs[0].i][1] == j.dep) {
+        j.dom = keep
+          .filter((o) => o.dep >= j.dep && o.arr <= j.arr)
+          .sort((x, y) => x.arr - y.arr || y.dep - x.dep)[0];
+        if (j.dom) keep.push(j);
+      }
+  }
+  return keep.sort((x, y) => x.dep - y.dep || x.arr - y.arr);
 }
 
 // Waktu tunggu di setiap perpindahan.
