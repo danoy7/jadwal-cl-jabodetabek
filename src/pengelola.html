@@ -25,9 +25,10 @@
           Halaman ini hanya bisa dibuka dengan nama pengguna dan sandi pengelola. Tulis atau ubah
           pemberitahuan di bawah; perubahan tersimpan sebagai <b>draf di perangkat ini</b>. Agar
           terlihat oleh semua penumpang, unduh atau salin hasilnya, ganti berkas
-          <code>src/data/pemberitahuan.json</code> di proyek, lalu deploy lewat pull request.
+          <code>src/data/pemberitahuan.json</code> di proyek, lalu terbitkan ulang situs (deploy)
+          melalui pull request.
         </p>
-        <h2 class="vt">Yang sedang terbit</h2>
+        <h2 class="vt">Yang Sedang Terbit</h2>
         <div id="npub"></div>
         <h2 class="vt">Draf</h2>
         <div id="nkl"></div>
@@ -57,26 +58,26 @@
             </div>
           </div>
           <div class="lbl">
-            Lin terkait (boleh kosong)
+            Lin Terkait (boleh kosong)
             <div class="seg wrap" id="nfn" role="group" aria-label="Lin terkait"></div>
           </div>
           <div class="f2">
-            <label>Berlaku mulai<input id="nff" type="date" /></label
+            <label>Berlaku Mulai<input id="nff" type="date" /></label
             ><label>Sampai<input id="nfu" type="date" /></label>
           </div>
           <div class="nfa">
-            <button type="submit" class="go" id="nfs">Simpan ke draf</button
+            <button type="submit" class="go" id="nfs">Simpan ke Draf</button
             ><button type="button" class="ghost" id="nfc">Batal</button>
           </div>
         </form>
         <div class="nkx">
           <button type="button" id="nkc">Salin JSON</button
           ><button type="button" id="nkd">Unduh pemberitahuan.json</button
-          ><button type="button" id="nkr">Buang draf</button>
+          ><button type="button" id="nkr">Buang Draf</button>
         </div>
         <p class="n" id="nkm" role="status"></p>
       </section>
-      <p class="n"><a class="lnk" href="/">‹ Kembali ke aplikasi</a></p>
+      <p class="n"><a class="lnk" href="/">‹ Kembali ke Aplikasi</a></p>
     </main>
     <script defer src="/pengelola/{{ADMIN_JS}}"></script>
   </body>

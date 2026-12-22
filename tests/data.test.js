@@ -15,6 +15,7 @@ import {
   MCODE,
   MTRK,
   TRN,
+  HIDEL,
   MAIR,
   MGH,
   LNM,
@@ -134,6 +135,9 @@ test('data: jaringan, jarak, peta, dan transit lengkap', () => {
   assert.deepEqual(Object.keys(MAIR).sort(), ['BOO', 'BPR', 'DPB', 'DU', 'MRI', 'RW', 'SUDB']);
   for (const c of Object.keys(MAIR)) assert.ok(STL[c] && MPIN[c] && TRN[c].includes('A'), c);
   assert.ok(!MGH.some((g) => /Sukaresmi|Parayasa/.test(g.name)));
+  assert.deepEqual(HIDEL, { JAKK: ['K'] });
+  for (const [c, ks] of Object.entries(HIDEL))
+    for (const k of ks) assert.ok(STL[c].includes(k), c + k);
   for (const [c, m] of Object.entries(TRN)) {
     assert.ok(STL[c], c);
     m.forEach((x) => assert.ok(LNM[x], x));

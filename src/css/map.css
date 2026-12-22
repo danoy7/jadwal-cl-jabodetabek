@@ -1,7 +1,7 @@
 /* ===== Peta rute ===== */
 .mpw {
   background: var(--mapbg);
-  border-radius: var(--r);
+  border-radius: var(--rad);
   overflow: hidden;
 }
 .mpbar {
@@ -19,11 +19,12 @@
 .zm {
   display: flex;
   background: var(--fill);
-  border-radius: 8px;
+  border-radius: var(--rc);
 }
 .zm button {
-  width: 40px;
-  height: 30px;
+  width: 44px;
+  height: 40px;
+  cursor: pointer;
   border: 0;
   background: none;
   font-size: 20px;
@@ -85,8 +86,8 @@
   font-weight: 700;
   fill: #111;
 }
-.fd,
-.gh {
+#mps .fd,
+#mps .gh {
   opacity: 0.3;
 }
 .lb,
@@ -183,8 +184,7 @@
 .mic {
   background: var(--card);
   border: 1px solid var(--bd);
-  border-left: 4px solid var(--lc, var(--pri));
-  border-radius: 12px;
+  border-radius: var(--rad);
   padding: 10px 12px;
   margin-top: 10px;
   font-size: 13.5px;

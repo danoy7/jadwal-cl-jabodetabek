@@ -16,7 +16,7 @@ function nRender() {
   // Spanduk di Cari Jadwal: satu yang terpenting, sisanya cukup jumlahnya.
   const top = act[0];
   $('nban').innerHTML = top
-    ? `<button type="button" class="nbn lv-${top.level}${seen.has(top.id) ? '' : ' new'}"><span class="nmg" aria-hidden="true">${MEGA}</span><span class="nbx"><small>Pengumuman · ${esc(LEVELS[top.level])}${seen.has(top.id) ? '' : ' · <em>Baru</em>'}${act.length > 1 ? ` · +${act.length - 1} lainnya` : ''}</small><b>${esc(top.title)}</b></span><span class="nbg">Lihat ›</span></button>`
+    ? `<button type="button" class="nbn lv-${top.level}${seen.has(top.id) ? '' : ' new'}"><span class="nmg" aria-hidden="true">${MEGA}</span><span class="nbx"><small>${esc(LEVELS[top.level])}${seen.has(top.id) ? '' : ' <em>Baru</em>'}${act.length > 1 ? ` · +${act.length - 1} lainnya` : ''}</small><b>${esc(top.title)}</b></span><span class="nbg">Lihat ›</span></button>`
     : '';
   $('nls').innerHTML = act.length
     ? act.map((n) => nCard(n)).join('')

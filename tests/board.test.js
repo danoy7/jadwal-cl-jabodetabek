@@ -39,7 +39,7 @@ test('boardRows: KA berikutnya, status, dan KA terakhir', () => {
 test('rowStatus', () => {
   assert.deepEqual(rowStatus(100, 100), ['go', 'Berangkat']);
   assert.deepEqual(rowStatus(103, 100), ['sg', 'Segera']);
-  assert.deepEqual(rowStatus(130, 100), ['', '30 mnt']);
+  assert.deepEqual(rowStatus(130, 100), ['', 'dalam 30 menit']);
 });
 
 test('positions: KA berada di antara dua perhentian berurutan', () => {

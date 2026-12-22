@@ -8,10 +8,12 @@ test('mn: HHMM ke menit', () => {
   assert.equal(mn('2359'), 1439);
 });
 
-test('fm: menit ke HH:MM, melewati tengah malam', () => {
-  assert.equal(fm(0), '00:00');
-  assert.equal(fm(277), '04:37');
-  assert.equal(fm(1440 + 65), '01:05');
+test('fm: jam bergaya PUEBI (HH.MM), melewati tengah malam; fmIn untuk isian jam', async () => {
+  const { fmIn } = await import('../src/js/core/time.js');
+  assert.equal(fm(0), '00.00');
+  assert.equal(fm(277), '04.37');
+  assert.equal(fm(1440 + 65), '01.05');
+  assert.equal(fmIn(277), '04:37');
 });
 
 test('dm: durasi dalam bahasa Indonesia tanpa singkatan', () => {
@@ -37,4 +39,17 @@ test('dayType: Sabtu/Minggu = L, hari kerja = K, dini hari ikut hari sebelumnya'
   assert.equal(dayType(new Date('2026-12-06T18:30:00Z')), 'L'); // Senin 01:30 WIB = malam Minggu
   assert.equal(opMin(30), 1470);
   assert.equal(opMin(600), 600);
+});
+
+test('libur nasional memakai jadwal Sabtu/Minggu/libur; cuti bersama tetap hari kerja', async () => {
+  const { dayType, dayReason, opDate } = await import('../src/js/core/time.js');
+  const at = (s) => new Date(s + '+07:00');
+  assert.equal(dayType(at('2026-12-25T07:00:00')), 'L'); // Natal, Jumat
+  assert.equal(dayReason(at('2026-12-25T07:00:00')), 'libur nasional Natal');
+  assert.equal(dayType(at('2026-12-24T07:00:00')), 'K'); // cuti bersama
+  assert.equal(dayType(at('2027-03-10T07:00:00')), 'L'); // Idulfitri
+  assert.equal(dayType(at('2026-12-26T01:30:00')), 'L'); // dini hari ikut 25 Des
+  assert.equal(opDate(at('2026-12-26T01:30:00')), '2026-12-25');
+  assert.equal(dayReason(at('2026-12-19T10:00:00')), 'akhir pekan');
+  assert.equal(dayReason(at('2026-12-21T10:00:00')), '');
 });

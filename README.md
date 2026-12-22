@@ -4,12 +4,12 @@ Aplikasi web satu halaman (bahasa Indonesia) berisi jadwal KAI Commuter **semua 
 
 Fitur:
 
-- **Cari Rute** antarstasiun di lintas mana pun. Bila tidak ada KA langsung, aplikasi menyusun rute dengan **pindah KA** (maksimal 2 kali, minimal 4 menit untuk pindah peron), lengkap dengan stasiun transit dan waktu tunggu. Mode "harus tiba paling lambat", favorit, tautan rute (`#r=BKS-THB`).
-- **Stasiun**: papan keberangkatan langsung per lintas dan arah, serta jadwal seharian.
+- **Cari Rute** antarstasiun di lintas mana pun. Bila tidak ada KA langsung, aplikasi menyusun rute dengan **pindah KA** (maksimal 2 kali, minimal 4 menit untuk pindah peron), lengkap dengan stasiun transit dan waktu tunggu. Mode "harus tiba paling lambat" dan tautan rute (`#r=BKS-THB`).
+- **Per Stasiun**: "Berangkat terdekat" (papan keberangkatan langsung per lin dan arah) dan "Jadwal seharian" (dibuka dari KA berikutnya, dengan lompatan per jam).
 - **Peta Rute**: mengikuti tata letak Peta Rute Jabodetabek KAI Commuter (kapsul stasiun transit, kode stasiun seperti B9/C13, stasiun nonaktif pudar, jalur KA Bandara sebagai penanda), dengan perkiraan posisi KA (bukan GPS), zoom, dan saringan per lintas.
-- **Tampilan** mengikuti model aplikasi Bekasi sebelumnya (judul serif, tab segmen, kartu Berangkat/Tiba, petunjuk peron, daftar "Menuju …" dengan penanda posisi KA, papan bergaya flip) dengan palet biru-toska yang lebih segar, terang dan gelap. Ikon layanan bercincin: B, C, R, T, TP, A, M, S, BK, CB.
+- **Tampilan** datar bergaya rambu stasiun: permukaan polos bergaris tipis tanpa bayangan, biru transit untuk aksi, dan warna lin hanya sebagai informasi (ikon, garis perjalanan, batang). Terang dan gelap mengikuti perangkat; semua warna dan radius diatur lewat variabel di `src/css/base.css`. Ikon layanan bercincin: B, C, R, T, TP, A, M, S, BK, CB.
 - **Lintas**: jumlah KA, KA pertama/terakhir per arah, daftar stasiun termasuk cabang.
-- **Jenis hari**: KA berakhiran F batal pada Sabtu, Minggu, dan Libur Nasional. Dipilih otomatis dari tanggal; libur nasional dipilih manual.
+- **Jenis hari**: KA berakhiran F batal pada Sabtu, Minggu, dan Libur Nasional. Dipilih otomatis dari tanggal, termasuk libur nasional (daftar `HOLIDAYS` di `src/js/core/time.js`, dari SKB 3 Menteri 2026 dan 2027; cuti bersama tetap hari kerja). Perbarui daftar itu setiap SKB baru terbit.
 - Full Racket dan KA yang berganti nomor (mis. 2115 → 5776 di Duri) ditampilkan sebagai satu perjalanan "tetap di kereta".
 
 ## Deploy
@@ -37,15 +37,15 @@ tests/                  uji unit (node:test) dan e2e (Playwright)
 
 ## Perintah
 
-| Perintah            | Fungsi                                                          |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run build`     | membuat `dist/` (kerangka HTML, aset berhash, data terpisah)    |
-| `npm run serve`     | melayani `dist/` di http://127.0.0.1:8080                       |
-| `npm test`          | uji unit logika inti dan validasi data                          |
-| `npm run test:e2e`  | uji di browser sungguhan (jalankan build dulu)                  |
-| `npm run lint`      | ESLint                                                          |
-| `npm run check`     | lint, tes, lalu build                                           |
-| `npm run peta`      | membuat ulang `src/data/peta.json` dari `tools/layout.py`       |
+| Perintah           | Fungsi                                                       |
+| ------------------ | ------------------------------------------------------------ |
+| `npm run build`    | membuat `dist/` (kerangka HTML, aset berhash, data terpisah) |
+| `npm run serve`    | melayani `dist/` di http://127.0.0.1:8080                    |
+| `npm test`         | uji unit logika inti dan validasi data                       |
+| `npm run test:e2e` | uji di browser sungguhan (jalankan build dulu)               |
+| `npm run lint`     | ESLint                                                       |
+| `npm run check`    | lint, tes, lalu build                                        |
+| `npm run peta`     | membuat ulang `src/data/peta.json` dari `tools/layout.py`    |
 
 ## Format data
 
@@ -146,4 +146,4 @@ Ringkasnya (rincian di `SECURITY.md`):
 - Jarak dan tarif adalah perkiraan (jarak terpendek di jaringan; beberapa ruas, seperti Maja–Rangkasbitung dan lintas Tanjung Priok, memakai nilai perkiraan).
 - Posisi KA di peta adalah perkiraan dari Gapeka, bukan GPS. Peta skematik, bukan skala geografis.
 - Gangguan dan keterlambatan hari ini tidak tampil.
-- Libur nasional tidak dideteksi otomatis.
+- Daftar libur nasional diisi manual sampai akhir 2027; tambahkan tahun berikutnya setelah SKB terbit.

@@ -1,6 +1,7 @@
 {
-  "_info": "Gapeka 2026 KAI Commuter, update 3 Desember 2026",
+  "_info": "Gapeka 2026 KAI Commuter, berlaku sejak 1 Desember 2026, versi berkas 3 Desember 2026",
   "updated": "3 Desember 2026",
+  "effective": "1 Desember 2026",
   "lines": {
     "B": {
       "name": "Lin Bogor",
@@ -10,11 +11,11 @@
       "route": "Jakarta Kota – Bogor/Nambo"
     },
     "K": {
-      "name": "Lin Lingkar Cikarang",
+      "name": "Lin Cikarang",
       "short": "Cikarang",
       "icon": "C",
       "color": "#27AAE1",
-      "route": "Kampung Bandan – Jatinegara – Cikarang (lingkar)"
+      "route": "Kampung Bandan – Cikarang, lewat Manggarai atau Pasar Senen"
     },
     "R": {
       "name": "Lin Rangkasbitung",
@@ -49,8 +50,8 @@
     "DP": "Depok",
     "DPB": "Depok Baru",
     "POC": "Pondok Cina",
-    "UI": "Univ. Indonesia",
-    "UP": "Univ. Pancasila",
+    "UI": "Universitas Indonesia",
+    "UP": "Universitas Pancasila",
     "LNA": "Lenteng Agung",
     "TNT": "Tanjung Barat",
     "PSM": "Pasar Minggu",

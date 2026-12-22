@@ -87,7 +87,7 @@ function nkForm(n) {
   document
     .querySelectorAll('#nfn button')
     .forEach((b) => b.classList.toggle('on', ls.has(b.dataset.v)));
-  $('nfs').textContent = n ? 'Simpan perubahan' : 'Tambah ke draf';
+  $('nfs').textContent = n ? 'Simpan Perubahan' : 'Tambah ke Draf';
   $('nfc').hidden = !n;
 }
 $('nfn').innerHTML = ADMIN_LK.map(

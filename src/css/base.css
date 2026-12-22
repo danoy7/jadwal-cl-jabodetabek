@@ -1,57 +1,67 @@
-/* Dasar: variabel tema (palet biru-toska segar), kepala, tata letak, formulir, tur, bantuan */
+/* Dasar: variabel tema (biru transit, permukaan datar), kepala, tata letak, formulir, tur, bantuan.
+   Warna lin hanya dipakai sebagai informasi (ikon, garis perjalanan, batang), bukan hiasan. */
 :root {
-  --bg: #eef6fb;
+  --bg: #f3f6fa;
   --card: #fff;
-  --tx: #0a2340;
-  --mu: #52708c;
-  --bd: #d2e5f1;
-  --soft: #e9f4fb;
-  --hl: #0b5cc2;
-  --pri: #0c6fd6;
-  --pri2: #0a5bb4;
-  --ac: #14b4c8;
-  --ok: #0f9a62;
-  --okbg: rgba(15, 154, 98, 0.12);
-  --warn: #c86f00;
-  --warnbg: rgba(229, 138, 0, 0.13);
+  --tx: #0f1f33;
+  --mu: #4a5d73;
+  --bd: #d9e2ec;
+  --soft: #edf2f8;
+  --hl: #0b57b8;
+  --pri: #0b5fc6;
+  --pri2: #094c9f;
+  --ok: #0b7a4d;
+  --onok: #fff;
+  --okbg: #e3f4ec;
+  --warn: #a04f00;
+  --warnbg: #fdf0dc;
   --yel: #ffb800;
-  --bad: #d23434;
-  --hd1: #0b63ce;
-  --hd2: #0f8fdf;
+  --bad: #c42b2b;
+  --hd: #0b4fa8;
+  /* segmen: alur dan pilihan aktif */
+  --seg: #e4ebf3;
+  --segon: #fff;
+  /* skala radius: kartu, kendali, kecil */
+  --rad: 14px;
+  --rc: 10px;
+  --rs: 7px;
   /* nama lama yang dipakai gaya peta */
   --ink: var(--tx);
   --sec: var(--mu);
-  --tint: var(--pri);
+  --tint: var(--hl);
   --fill: var(--soft);
   --sep: var(--bd);
   --mapbg: var(--card);
-  --r: 14px;
   color-scheme: light;
 }
 /* Tema gelap mengikuti setelan perangkat */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #081423;
-    --card: #0f2036;
-    --tx: #e5f0fa;
-    --mu: #8faac4;
-    --bd: #1f3a57;
-    --soft: #142b46;
-    --hl: #7cc4ff;
-    --pri: #2b86f0;
-    --pri2: #3d93f5;
-    --ac: #2ccfe0;
-    --ok: #3ad28f;
-    --okbg: rgba(58, 210, 143, 0.14);
-    --warn: #ffae4d;
-    --warnbg: rgba(255, 174, 77, 0.14);
-    --bad: #ff7b7b;
-    --hd1: #0a3f86;
-    --hd2: #0b5bae;
+    --bg: #0b1420;
+    --card: #131f2e;
+    --tx: #e8eff7;
+    --mu: #a5b6c8;
+    --bd: #26374a;
+    --soft: #1c2b3d;
+    --hl: #84bdff;
+    --pri: #1f6bd0;
+    --pri2: #1a5ab0;
+    --ok: #4bd49a;
+    --onok: #06261a;
+    --okbg: #14342b;
+    --warn: #ffb45e;
+    --warnbg: #38290f;
+    --bad: #ff8a8a;
+    --hd: #0f2f5c;
+    --seg: #1c2b3d;
+    --segon: #31475f;
     color-scheme: dark;
   }
 }
-* {
+*,
+.route .sel::before,
+.tw span::before,
+.tw span::after {
   box-sizing: border-box;
 }
 html {
@@ -74,7 +84,7 @@ body.noscroll {
   overflow: hidden;
 }
 a {
-  color: var(--pri);
+  color: var(--hl);
 }
 button,
 input,
@@ -100,11 +110,11 @@ select {
   stroke-linejoin: round;
 }
 
-/* Kepala: logo, judul serif, subjudul miring, garis warna lintas */
+/* Kepala: logo, judul, subjudul, garis warna lin */
 .hd {
-  background: linear-gradient(120deg, var(--hd1), var(--hd2));
+  background: var(--hd);
   color: #fff;
-  padding: calc(18px + env(safe-area-inset-top)) 16px 18px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
   position: relative;
 }
 .hw {
@@ -115,8 +125,8 @@ select {
   gap: 12px;
 }
 .lg {
-  width: 54px;
-  height: 54px;
+  width: 40px;
+  height: 40px;
   flex: none;
   border-radius: 50%;
   background: #fff;
@@ -128,24 +138,23 @@ select {
   min-width: 0;
 }
 .hi b {
-  font:
-    700 22px/1.2 Georgia,
-    'Times New Roman',
-    serif;
+  font-size: clamp(16px, 4.2vw, 19px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .hi i {
-  font:
-    italic 15px Georgia,
-    serif;
+  font-style: normal;
+  font-size: 13px;
   opacity: 0.88;
 }
 .thb {
   margin-left: auto;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.08);
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   font-size: 18px;
   cursor: pointer;
@@ -194,9 +203,9 @@ main.booting > :not(#boot) {
 .seg {
   display: flex;
   width: 100%;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
+  background: var(--seg);
+  border: 0;
+  border-radius: var(--rc);
   padding: 3px;
   margin-bottom: 12px;
   gap: 2px;
@@ -208,7 +217,8 @@ main.booting > :not(#boot) {
   background: transparent;
   color: var(--tx);
   padding: 9px 6px;
-  border-radius: 9px;
+  min-height: 40px;
+  border-radius: var(--rs);
   font-size: clamp(13px, 3.6vw, 15px);
   cursor: pointer;
   display: inline-flex;
@@ -217,10 +227,9 @@ main.booting > :not(#boot) {
   gap: 5px;
 }
 .seg .on {
-  background: var(--pri);
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 2px 6px rgba(12, 111, 214, 0.28);
+  background: var(--segon);
+  color: var(--hl);
+  font-weight: 700;
 }
 .seg.wrap {
   flex-wrap: wrap;
@@ -245,16 +254,55 @@ main.booting > :not(#boot) {
   gap: 10px;
   background: var(--card);
   border: 1px solid var(--bd);
-  border-radius: 14px;
-  padding: 12px;
+  border-radius: var(--rad);
+  padding: 14px;
   margin-bottom: 10px;
 }
 .f.one {
   grid-template-columns: minmax(0, 1fr);
 }
+/* Rute: asal di atas tujuan, dihubungkan garis perjalanan; tombol tukar di kanan */
 .route {
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 0 14px;
   align-items: center;
+}
+.route .sel {
+  position: relative;
+  grid-column: 1;
+  padding: 4px 0 4px 28px;
+}
+#b {
+  border-top: 1px solid var(--bd);
+  margin-top: 8px;
+  padding-top: 12px;
+}
+.route .sw {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+.route .sel::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  bottom: 11px;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--hl);
+  border-radius: 50%;
+  background: var(--card);
+}
+.route #b::before {
+  background: var(--hl);
+}
+.route #b .ln2 {
+  position: absolute;
+  left: 8px;
+  top: -26px;
+  bottom: 26px;
+  width: 2px;
+  background: var(--bd);
 }
 .sel {
   display: grid;
@@ -283,9 +331,9 @@ main.booting > :not(#boot) {
 }
 .sel b {
   grid-column: 1;
-  font-size: 17px;
-  font-weight: 500;
-  padding: 4px 0;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 2px 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -303,15 +351,20 @@ main.booting > :not(#boot) {
   margin: 0 4px 0 2px;
 }
 .sw {
-  border: 0;
-  background: var(--pri);
-  color: #fff;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  font-size: 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--bd);
+  background: var(--soft);
+  color: var(--hl);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(12, 111, 214, 0.3);
+}
+.sw .si {
+  width: 20px;
+  height: 20px;
 }
 label,
 .lbl {
@@ -324,7 +377,7 @@ label,
 }
 input {
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: var(--rc);
   border: 1px solid var(--bd);
   background: var(--bg);
   color: var(--tx);
@@ -339,7 +392,7 @@ input[type='time'] {
   text-align: left;
 }
 .tm {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 .nw {
   align-self: end;
@@ -355,7 +408,7 @@ input[type='time'] {
 }
 .arr {
   grid-column: 1 / -1;
-  border-top: 1px dashed var(--bd);
+  border-top: 1px solid var(--bd);
   padding-top: 10px;
 }
 .arr label,
@@ -376,7 +429,7 @@ input[type='time'] {
   border: 1px solid var(--bd);
   background: var(--bg);
   color: var(--mu);
-  border-radius: 8px;
+  border-radius: var(--rc);
   font-size: 20px;
   cursor: pointer;
 }
@@ -389,61 +442,31 @@ input[type='time'] {
   color: var(--mu);
   margin-top: 6px;
 }
-@media (max-width: 420px) {
-  .tm {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .nw {
-    grid-column: 1 / -1;
-  }
-}
 @media (max-width: 380px) {
-  .hi b {
-    font-size: 18px;
-  }
   .hi i {
-    font-size: 13px;
-  }
-  .lg {
-    width: 44px;
-    height: 44px;
+    font-size: 12px;
   }
 }
 .go {
   width: 100%;
   padding: 14px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--rc);
   background: var(--pri);
   color: #fff;
   font-weight: 700;
   font-size: 16px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(12, 111, 214, 0.3);
+  transition: background 0.15s;
 }
-.go:active,
-.nw:active,
-.sw:active {
+.go:hover,
+.go:active {
   background: var(--pri2);
 }
-.act {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.act button {
-  flex: 1;
-  border: 1px solid var(--bd);
-  background: var(--card);
-  font-size: 14px;
-  padding: 10px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-.act button.on {
-  color: var(--hl);
-  font-weight: 600;
-  border-color: var(--pri);
+.nw:active,
+.sw:hover,
+.sw:active {
+  background: var(--seg);
 }
 .n {
   font-size: 13px;
@@ -466,13 +489,12 @@ input[type='time'] {
 .tour {
   background: var(--card);
   border: 1px solid var(--bd);
-  border-left: 4px solid var(--ac);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: var(--rad);
+  padding: 14px;
   margin-bottom: 10px;
   font-size: 13.5px;
 }
-.tour b {
+.tour > b {
   display: block;
   margin-bottom: 4px;
   color: var(--hl);
@@ -483,21 +505,22 @@ input[type='time'] {
   line-height: 1.5;
 }
 .tour button {
-  padding: 5px 14px;
+  min-height: 44px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 99px;
+  border-radius: var(--rc);
   background: var(--pri);
   color: #fff;
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 14px;
   cursor: pointer;
 }
 
 /* Tautan dan bantuan */
 .lnk {
   display: block;
-  margin: 12px 2px;
-  padding: 0;
+  margin: 6px 2px;
+  padding: 12px 0;
   border: 0;
   background: none;
   color: var(--hl);

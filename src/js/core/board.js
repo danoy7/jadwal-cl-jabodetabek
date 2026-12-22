@@ -37,6 +37,19 @@ export function groups(o, trips) {
     if (!g.has(k)) g.set(k, { line: d.t.line, dir: d.t.dir, list: [] });
     g.get(k).list.push(d);
   }
+  // Label arah dari tujuan KA yang benar-benar ada di kelompok ini (paling sering lebih dulu),
+  // agar judul seperti "ke Kampung Bandan/Angke" sesuai isi papannya.
+  for (const x of g.values()) {
+    const c = new Map();
+    x.list.forEach((d) => c.set(d.e, (c.get(d.e) || 0) + 1));
+    const ds = [...c].sort((p, q) => q[1] - p[1]).map((p) => p[0]);
+    x.main = ds[0];
+    x.lab =
+      ds
+        .slice(0, 3)
+        .map((e) => N[e])
+        .join('/') + (ds.length > 3 ? ' dll.' : '');
+  }
   return [...g.values()].sort(
     (x, y) => LK.indexOf(x.line) - LK.indexOf(y.line) || x.dir.localeCompare(y.dir),
   );
@@ -47,17 +60,18 @@ export function rowStatus(depMin, nf) {
   const dd = Math.ceil(depMin - nf);
   if (depMin <= nf) return ['go', 'Berangkat'];
   if (dd <= 3) return ['sg', 'Segera'];
-  return ['', dd < 60 ? dd + ' mnt' : dm(dd)];
+  return ['', 'dalam ' + (dd < 60 ? dd + ' menit' : dm(dd))];
 }
 
 // Beberapa KA berikutnya per kelompok. n = menit hari operasi (lihat opMin), nf = n + detik.
 export function boardRows(o, n, nf, trips, max = 4) {
-  return groups(o, trips).map(({ line, dir, list }) => {
+  return groups(o, trips).map(({ line, dir, lab, list }) => {
     const up = list.filter((x) => x.m > nf - 1).slice(0, max);
     const la = list[list.length - 1];
     return {
       line,
       dir,
+      lab,
       first: list[0].m,
       rows: up.map((x) => ({
         k: fm(x.m),

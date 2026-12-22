@@ -63,7 +63,20 @@ export function activeNotices(items, day) {
 // JSON siap tempel ke data/pemberitahuan.json.
 export const noticesJson = (items, day) => JSON.stringify({ updated: day, items }, null, 2) + '\n';
 
-// Tanggal tampilan, mis. "6 Des 2026".
-const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+// Tanggal tampilan, mis. "6 Desember 2026" (nama bulan ditulis lengkap).
+const BLN = [
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
+];
 export const fdate = (s) =>
   DATE.test(s || '') ? `${+s.slice(8)} ${BLN[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}` : '';
